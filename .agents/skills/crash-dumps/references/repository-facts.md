@@ -7,9 +7,9 @@ Product-specific facts only. Common rules are in [SKILL.md](../SKILL.md). Artifa
 | Repository | Contract | Handler | Crash folder | Probe |
 | --- | --- | --- | --- | --- |
 | RedPrism | [Specs/Core/Core_CrashHandling.md](../../../../../RedPrism/Specs/Core/Core_CrashHandling.md) | `Common/CrashDumps.*`; installed in `RedPrism/Main.cpp` | `%LocalAppData%\RedPrism\Crashes` | `--crash-probe <directory>`, `--crash-probe-worker` |
-| RedTilde | [Specs/Core/Core_SettingsAndCrashes.md](../../../../../RedTilde/Specs/Core/Core_SettingsAndCrashes.md) | `Common/CrashHandler.cpp`; the next-start check in `RedTilde/Main.cpp` | `Crashes` under the data directory; harness runs use their own `RedTilde-Harness-<pid>` data root under `%TEMP%` | `--crash-probe` |
+| RedTilde | [Specs/Core/Core_CrashHandling.md](../../../../../RedTilde/Specs/Core/Core_CrashHandling.md) | `Common/CrashHandler.cpp`; the next-start check in `RedTilde/Main.cpp` | `Crashes` under the data directory; harness runs use their own `RedTilde-Harness-<pid>` data root under `%TEMP%` | `--crash-probe` |
 | RedXe | [Specs/Core/Core_CrashHandling.md](../../../../../RedXe/Specs/Core/Core_CrashHandling.md) | `RedXe/CrashHandler.cpp`; `SIGABRT` through `Common/FailureReports.h` | `%LocalAppData%\RedXe\Crashes` | `--crash-test`, `--crash-test-stack-overflow` |
-| RedSalamander | None of its own; the probe is in [Specs/Core/Core_StartupBootstrap.md](../../../../../RedSalamander/Specs/Core/Core_StartupBootstrap.md) | `RedSalamander/CrashHandler.cpp`; the next-start offer in `RedSalamander/CrashQuarantine.cpp` | `%LOCALAPPDATA%\RedSalamander\Crashes` | `--crash-test` |
+| RedSalamander | [Specs/Core/Core_CrashHandling.md](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Core/Core_CrashHandling.md) | `RedSalamander/CrashHandler.cpp` and `RedSalamander/CrashQuarantine.cpp` | `%LOCALAPPDATA%\RedSalamander\Crashes` | `--crash-probe`, legacy `--crash-test`, and `--crash-probe-worker` |
 | RedMonitor | [Core_CrashHandling.md](https://github.com/RedSalamanders/RedMonitor/blob/5555ff99b63a65bdceaabddd483b3a23b8641403/Specs/Core/Core_CrashHandling.md) | src/CrashReports.cpp | %LOCALAPPDATA%\RedMonitor\Crashes | --crash-probe and --crash-probe-worker |
 | DxUi | [Specs/Core/Core_FailureHandling.md](../../../../../DxUi/Specs/Core/Core_FailureHandling.md): the library routes an unexpected failure to the host, which owns the dump | `src/Foundation/Failure.cpp`; the sample host `Samples/Shared/FailureHost.cpp`; `RedTilde`'s host adapter is `Common/DxUiFailureHost.cpp` | The host's | The host's |
 
@@ -43,6 +43,7 @@ Product-specific facts only. Common rules are in [SKILL.md](../SKILL.md). Artifa
 
 ## RedSalamander
 
-- Dumps are `RedSalamander-<yyyyMMdd>-<HHmmss>-p<pid>.dmp`, with a `.txt` report beside each and the marker `last_crash.txt`. No pruning.
-- The next start (`CrashQuarantine::OfferPluginDisableIfPreviousCrashDetected`) offers to disable the plugin the crash implicates.
+- New dumps use `RedSalamander-report-v1-<20-digit UTC file time>-p<pid>.dmp`. `last_crash.txt` holds the completed dump path in UTF-16. Healthy interactive starts retain the newest ten owned dumps with any matching `.txt` sidecars and protect an older pending dump through its notice. Legacy and unrelated files stay in place.
+- The next healthy interactive start claims the marker before the single localized dialog. Its crash-folder action and implicated file-system plugin disable choice are independent. Headless and self-test starts leave the notice pending.
+- The fatal writer covers `SIGABRT` alongside the other four entry paths. `CrashHandlingTests` exercises isolated exception, overlapping worker and abort probes and the retention and notice-claim fixtures. [Crash contract](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Core/Core_CrashHandling.md)
 - Investigating dumps, sidecar stacks, fatal dialogs, and hangs: the repository-local [red-salamander-crash-forensics](../../../../../RedSalamander/.agents/skills/red-salamander-crash-forensics/SKILL.md) skill.
