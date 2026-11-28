@@ -103,6 +103,20 @@ A hosted coding agent, a fresh checkout or a CI job can start with only the prod
 - In any other harness, the shared skills are there only on a machine where `Install-SharedSkills.ps1` linked them. Without them, the repository's own `AGENTS.md`, `Specs/`, and local skills still fully define product behavior and validation. Only the shared how-to detail is missing; do not guess it, and say so in the handoff.
 - Nothing in any build, test, or CI path may depend on `RedHome`. It is unpinned and absent from CI by design.
 
+## Convergence
+
+### Plan and owner decisions
+
+The plan records the cross-repository rollout and its acceptance criteria. The decisions cover DxUi API 6, qualification deferrals and product behavior. [Plan](../Specs/Plans/WIP/Convergence_2026-11-17.md) · [Owner decisions](../Specs/Plans/WIP/Convergence_2026-11-17.md#decided)
+
+### Divergence register
+
+The register records the owner and disposition of each difference across the products. [Divergence register](../Specs/Plans/WIP/Convergence_2026-11-17/DivergenceRegister.md)
+
+### Qualification and replays
+
+The ledger retains the exact tested sources, qualification results and replay owners. [Test ledger](../Specs/Plans/WIP/Convergence_2026-11-17/DeferredTests.md)
+
 ## Keeping RedHome Current
 
 - After sibling architecture, skills, commands, or policies change, run the `wiki-sync` skill and `validate.ps1 -CheckSiblings`.

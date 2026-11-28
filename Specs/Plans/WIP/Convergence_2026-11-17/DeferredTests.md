@@ -1272,9 +1272,11 @@ Use these results for the named scenarios on `cdc784a0c62579358334c705923ab576e0
 
 The original Commands JSON SHA-256 is `7e0dda5f66b3f7f4d78af5ccab4ce7f05f00b068d72f5fd318aa4a94dd88ae93` for x64 and `6dfc1825151b3cc076327ccc8a54a5c52014e06356c4cddf0cbece90c91e7e08` for ARM64. The standalone crash test used the pending-claim fixture. The visible startup prompt, the remaining desktop cases and production ZIP checks still need their own evidence. [x64 job and archive](https://github.com/RedSalamanders/RedSalamander/actions/runs/46145134825/job/140981897227) · [ARM64 job and archive](https://github.com/RedSalamanders/RedSalamander/actions/runs/46145134825/job/140981897196)
 
+The operator merged the changelog fold #425 as `5a4ea33791a35a6d27c47413af6295ae53e8e407`. It folded both #424 fragments and preserved native input digest `9d5576727a9aa42c409c355b0f907833982faa1223a10325810053a5de435c38` at version 7.0.1134. The superseded #424 coordinator canceled before qualification. The folded coordinator queued one native Release run. The earlier #422 run still occupies the repository's native qualification queue. [Fold](https://github.com/RedSalamanders/RedSalamander/pull/425) · [Queued run](https://github.com/RedSalamanders/RedSalamander/actions/runs/46161608596)
+
 #### Earlier admission
 
-A separate hosted Release run admitted #422 at `5e321cf955cc3f372e370f0e70e465bce3a6a4e3` with native input digest `4844140d21bc2310c27ebe1c1b6efdf659b0ef77f3c71dc90d7a2baeecf52ee7` before the fixture repair. The x64 build passed and regression started. The ARM64 build was still running at that checkpoint. Preserve this run's evidence at its own identity. [Earlier run](https://github.com/RedSalamanders/RedSalamander/actions/runs/46155902490)
+A separate hosted Release run admitted #422 at `5e321cf955cc3f372e370f0e70e465bce3a6a4e3` with native input digest `4844140d21bc2310c27ebe1c1b6efdf659b0ef77f3c71dc90d7a2baeecf52ee7` before the fixture repair. Both test-enabled Release builds passed and started regression. Preserve this run's evidence at its own identity. [Earlier run](https://github.com/RedSalamanders/RedSalamander/actions/runs/46155902490)
 
 ## Checks before the next merge
 
