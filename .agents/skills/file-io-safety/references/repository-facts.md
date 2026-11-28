@@ -8,7 +8,7 @@ Product-specific facts only. Common rules are in [SKILL.md](../SKILL.md). The re
 | RedMonitor | [Specs/Core/Core_Architecture.md](../../../../../RedMonitor/Specs/Core/Core_Architecture.md) | Log import and transactional export | `support/LocalFileTransaction.h` | Log import and export exist only in RedMonitor |
 | RedPrism | [Specs/IO/IO_ProjectFormat.md](../../../../../RedPrism/Specs/IO/IO_ProjectFormat.md), [Specs/IO/IO_ImageCodecs.md](../../../../../RedPrism/Specs/IO/IO_ImageCodecs.md) | `.prism` projects, image import and export, settings | `Common/ProjectStore.cpp`, `Common/ImageCodecs.cpp`, `Common/SettingsStore.cpp` | Product formats |
 | RedXe | [Specs/Core/Core_Settings.md](../../../../../RedXe/Specs/Core/Core_Settings.md) | Settings | `RedXe/Settings.cpp` (`CommitTemporaryFile`) | Settings only |
-| RedSalamander | [Specs/FileSystem/FileSystem_FileOperations.md](../../../../../RedSalamander/Specs/FileSystem/FileSystem_FileOperations.md) | File operations are the product: copy, move, and delete of the user's files, owned by that spec | The file-operation engine and its plugins | Product behavior |
+| RedSalamander | [File operations](../../../../../RedSalamander/Specs/FileSystem/FileSystem_FileOperations.md), [guarded user output](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Core/Core_SharedHelpers.md), [settings](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Core/Core_Settings.md) | File operations, settings, viewer exports, file lists and local archive outputs | File-operation engine and plugins, `Common/LocalFileTransaction.h`, `Common/GuardedSaveDialog.h` | Product behavior and recovery |
 | DxUi | None | None: the library reads and writes no user file | None | Library |
 
 ## RedTilde
@@ -36,3 +36,8 @@ Product-specific facts only. Common rules are in [SKILL.md](../SKILL.md). The re
 ## RedXe
 
 - RedXe's settings store validates the applied stamp on a guard handle, flushes an owned sibling temporary, rechecks the path identity and uses `FileRenameInfoEx` with POSIX semantics while the guard stays open. The documented final check-to-rename window and the classic-rename fallback need coverage under D23. A refused persist retains the in-memory change. `CopyFileAtomically` and `CommitTemporaryFile` refresh the deployed schema. [RedXe settings contract](../../../../../RedXe/Specs/Core/Core_Settings.md)
+
+## RedSalamander
+
+- Capture the accepted destination revision before the overwrite prompt and carry it through staging. `LocalFileTransaction::CommitGuarded` flushes the private stage and verifies the held destination before moving it to an owned recovery sibling. The stage publishes into a vacant name. A competing creation wins and the caller reports any retained original. Verify the Ex and classic rename paths. [Guarded output contract](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Core/Core_SharedHelpers.md)
+- The settings store also writes the pending recovery record before displacement and verifies the recovery sibling on restart. The product's settings contract owns that journal. [Interrupted settings saves](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Core/Core_Settings.md#interrupted-save-recovery)

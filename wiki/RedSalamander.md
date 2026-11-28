@@ -8,7 +8,7 @@
 Dual-pane DirectX/Direct2D/DirectWrite Windows file manager inspired by Open Salamander (~21 core native projects + ~90 localization satellite DLL projects):
 
 - **`RedSalamander/`**: `FolderWindow` (dual-pane shell), `FolderView` (~10 `.cpp` units for DirectX list rendering, selection, drag-drop), Command Palette, Preferences dialog, modeless Find Files & Directories, and `SelfTest\` suites.
-- **`Common/` & `Common/PlugInterfaces/`**: Shared helpers (`Core_SharedHelpers.md`), [JSON/JSON5 `SettingsStore`](../../RedSalamander/Specs/Core/Core_SettingsStore.md) under `%LOCALAPPDATA%\RedSalamander\Settings` (read/write through `yyjson`), `IconCache` (STA init on UI thread; MTA required on worker threads), token-registered cross-thread `PostMessagePayload` / `TakeMessagePayload`, and COM-style plugin interfaces (`RedSalamanderCreate`: `IFileSystem`, `IViewer`, `IHost`).
+- **`Common/` & `Common/PlugInterfaces/`**: Shared helpers (`Core_SharedHelpers.md`), [JSON/JSON5 `SettingsStore`](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Core/Core_Settings.md) under `%LOCALAPPDATA%\RedSalamander\Settings` (read/write through `yyjson`), `IconCache` (STA init on UI thread; MTA required on worker threads), token-registered cross-thread `PostMessagePayload` / `TakeMessagePayload`, and COM-style plugin interfaces (`RedSalamanderCreate`: `IFileSystem`, `IViewer`, `IHost`).
 - **`Plugins/`**:
   - **VFS**: `FileSystem` (local/NTFS), `FileSystem7z`, `FileSystemCurl` (FTP/SFTP/SCP/IMAP), `FileSystemS3`, `FileSystemGoogleDrive`, `FileSystemMicrosoftDrive`, `FileSystemMtp` (MTA WPD workers, read-only default), `FileSystemDummy`.
   - **Terminal**: `Terminal` (embedded & floating sessions).
@@ -39,7 +39,9 @@ Set-Location ..\RedSalamander
 .\Tools\Run-AllTests.ps1 -Suite Full -ValidationMode Fresh
 ```
 
-`validate-specs.ps1` checks the product specification inventory. `build.ps1` accepts `-Clean`, `-Rebuild` and `-MaxCpuCount` for explicit native profiles.
+`validate-specs.ps1` checks the product specification inventory. `build.ps1` accepts `-Clean`, `-Rebuild` and `-MaxCpuCount` for explicit native profiles. `build.ps1 -Analyze` writes an isolated diagnostic build under `.build/analysis`. [Build toolchain](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Build/Build_Toolchain.md#diagnostic-code-analysis)
+
+**Preferences > Advanced** opens the main settings file. RedMonitor owns its independent viewer profile. RedSalamander's next-start crash dialog handles the local report and the implicated-plugin recovery choice. [Settings contract](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Core/Core_Settings.md) · [Crash handling](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Core/Core_CrashHandling.md)
 
 `test.ps1 -Full` runs one unattended native profile. `-Mode PrePush` runs the host profiles and cross-builds the other architecture. `Test-Changes.ps1` retains the single-profile compatibility arguments. For canonical evidence, explicit Resume and desktop admission, see the [run-evidence contract](https://github.com/RedSalamanders/RedSalamander/blob/17dfa92fecf09a52fcfb4627b5b8dcfcf9d3e089/Specs/Testing/Testing_RunEvidence.md). The root `package.ps1` command writes a clean-extraction checked Release ZIP to `.build/packages`. After both architecture ZIPs are available, `winget-manifest.ps1 -Version <package-version>` validates the generated manifests with installed WinGet. The [Core performance contract](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Core/Core_PerformanceAndResources.md) routes measured scenarios and budgets to their owners.
 
