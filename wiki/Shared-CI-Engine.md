@@ -8,7 +8,7 @@
 1. **Compiler-Free PR Gate (`ci.yml` -> `pr.yml`)**:
    - Runs changed-source `clang-format` check, static/tooling validators, CodeQL (`build-mode: none`), and dependency review. Never provisions MSVC or compiles C++.
    - Manual `format.yml` commits formatting fixes to same-repo PR heads via fast-forward push and dispatches fresh checks.
-   - Operator-run native shadow admission verifies the three required GitHub Actions checks on the exact PR head. The frozen x64 and ARM64 run supplies its own native evidence. [Candidate admission](../../RedSalamanders/.github/Specs/Integration_Candidates.md#manual-native-shadow-workflow)
+   - Operator-run native shadow admission verifies the three required GitHub Actions checks on the exact PR head. A new admission requires agreement between the published main, the API base and the synthetic merge parents. The resulting x64 and ARM64 evidence stays bound to that frozen source. [Candidate admission](../../RedSalamanders/.github/Specs/Integration_Candidates.md#manual-native-shadow-workflow)
 2. **Main Coordinator & `ci-state` Admission (`coordinate.yml` -> `native.yml`)**:
    - Waits for **5 continuous quiet minutes** on `main`, computes cumulative input identity over meaningful Git tree blobs + `.ci/project.json` + engine SHA (prose-only commits reuse prior verdicts without hiding earlier code obligations), and records atomic state on the `ci-state` branch.
 3. **Dual-Architecture Release Qualification & Production**:

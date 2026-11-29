@@ -26,16 +26,16 @@ Guidance, specification and formatting commands by repository.
 
 | Repository | Guidance and spec validation | Formatting | Full commands |
 | --- | --- | --- | --- |
-| `RedSalamander` | `.\validate.ps1` (guidance, tool inventory, and specifications) | `.\format.ps1 -Check` | [RedSalamander.md](RedSalamander.md) |
-| `RedXe` | `.\validate-skills.ps1` | `.\format.ps1 -Check` | [RedXe.md](RedXe.md) |
-| `RedPrism` | `.\validate.ps1` (runs `validate-skills.ps1`, the native test-name inventory, a PowerShell syntax check, and the tooling tests) | `.\format.ps1 -Check` | [RedPrism.md](RedPrism.md) |
-| `RedTilde` | `.\validate.ps1` or `.\validate-skills.ps1` for guidance | `.\format.ps1 -Check` | [RedTilde.md](RedTilde.md) |
-| `RedMonitor` | `.\validate.ps1` or `.\validate-skills.ps1` for guidance | `.\format.ps1 -Check` | [RedMonitor.md](RedMonitor.md) |
-| `DxUi` | `.\validate.ps1` (also `validate-skills.ps1`, `validate-specs.ps1`) | `.\format.ps1 -Check` | [DxUi.md](DxUi.md) |
+| `RedSalamander` | `.\validate.ps1` (guidance, tool inventory and specifications), `.\validate-specs.ps1` | `.\format.ps1 -Check` | [RedSalamander.md](RedSalamander.md) |
+| `RedXe` | `.\validate.ps1`, `.\validate-specs.ps1` | `.\format.ps1 -Check` | [RedXe.md](RedXe.md) |
+| `RedPrism` | `.\validate.ps1` (also checks the native test-name inventory, PowerShell syntax and tooling), `.\validate-specs.ps1` | `.\format.ps1 -Check` | [RedPrism.md](RedPrism.md) |
+| `RedTilde` | `.\validate.ps1`, `.\validate-specs.ps1` | `.\format.ps1 -Check` | [RedTilde.md](RedTilde.md) |
+| `RedMonitor` | `.\validate.ps1`, `.\validate-specs.ps1` | `.\format.ps1 -Check` | [RedMonitor.md](RedMonitor.md) |
+| `DxUi` | `.\validate.ps1`, `.\validate-specs.ps1` | `.\format.ps1 -Check` | [DxUi.md](DxUi.md) |
 | `RedSalamanders/.github` | `./Tests/Test-Engine.ps1 -TestRoot <marked root>` | n/a | [Shared-CI-Engine.md](Shared-CI-Engine.md) |
 | `RedHome` | `pwsh -NoProfile -File .\validate.ps1 -CheckSiblings` | n/a | [README.md](../README.md) |
 
-Aligning these entry points is a step of the convergence plan; until it lands, use the table rather than assuming one repository's command exists in another.
+All six native products also publish `.\validate-skills.ps1` for guidance validation. The convergence plan tracks the remaining native evidence for the common build, test, restore and packaging commands. [Qualification and acceptance](../Specs/Plans/WIP/Convergence_2026-11-17.md#closeout-criteria)
 
 ## Branches, Pull Requests, And Changelog Folds
 
