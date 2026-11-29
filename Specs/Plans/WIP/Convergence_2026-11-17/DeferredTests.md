@@ -1382,6 +1382,19 @@ All five other native product main workflows passed admission and started their 
 | DxUi | [46263646059](https://github.com/RedSalamanders/DxUi/actions/runs/46263646059) | [#364](https://github.com/RedSalamanders/DxUi/pull/364) |
 | RedMonitor | [46263286864](https://github.com/RedSalamanders/RedMonitor/actions/runs/46263286864) | [#194](https://github.com/RedSalamanders/RedMonitor/pull/194) |
 
+RedTilde's run `46263299066` completes x64 and ARM64 Release regression, assertion probes, production and ZIP smoke at `74ab2d53793321a354153b9e520df2b1f1151653`, version `1.0.708`, native digest `5f5fd20e60cfd7c756ea11033320c002b19d14a850ba91d48e4dd0e4fd7b2c3c`. Both native receipts record 241 of 241 cases executed with zero failures or skips. The admission artifact is `15311097227`. [Completed RedTilde qualification](https://github.com/RedSalamanders/RedTilde/actions/runs/46263299066)
+
+RedMonitor's run `46263286864` completes the same gates at `d20440f6dc210e19855a1032d24078a26ee2c605`, version `0.1.405`, native digest `3fec76940a3f0d91b06819ff14f8361d55a54bc0df4430b377fb83ad44552613`. Both native receipts record 17 of 17 cases executed with zero failures or skips. The admission artifact is `15311211746`. [Completed RedMonitor qualification](https://github.com/RedSalamanders/RedMonitor/actions/runs/46263286864)
+
+Read-back matched the original artifact sizes and SHA-256 digests, checked both receipt roles against admission, and verified the nested production ZIP hashes.
+
+| Product | Platform | Regression artifact | Production artifact | Qualified ZIP SHA-256 |
+| --- | --- | --- | --- | --- |
+| RedTilde | x64 | `15311373011` | `15311602937` | `794088be7d13254b6ed8de3d5e79bd49a7ee2e49a92518151a10ce5b7a75af18` |
+| RedTilde | ARM64 | `15311059456` | `15312011518` | `0716e15bec3f4c37bcd5c8657b3a4a117e9c56f683301c36915265f7de5c57c8` |
+| RedMonitor | x64 | `15311526584` | `15312065750` | `76f789c8c451e8ca591eed0519cc4b3001c6de06f56b390548de7d673c30fa0c` |
+| RedMonitor | ARM64 | `15311675447` | `15311866498` | `98c29d90d11f5dc4674d006d44835a07eb172b91b883acc49f71f46ec667b788` |
+
 #### Ghostty release preflight observation
 
 The 29 November scheduled Ghostty status check ran on RedSalamander `40e1d100ed00597a59f85c8348282fb29f7fb1d2`. It returned `security-review` for `CVE-2024-56803` at the locked Ghostty v1.4.0 commit `83fb95624b0439ee660c2679b43b38c8b63769cd`. The status archive `15308574181` has verified SHA-256 `70ae92f8bb6e6f9128404673363fd59a534786c5dd36367ae5bd21c48c5ce138`. A second OSV lookup on the same commit returned the same advisory. [Scheduled observation](https://github.com/RedSalamanders/RedSalamander/actions/runs/46259697367) · [Status archive](https://github.com/RedSalamanders/RedSalamander/actions/runs/46259697367/artifacts/15308574181)
