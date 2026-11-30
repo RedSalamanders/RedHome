@@ -11,6 +11,7 @@
    - Operator-run native shadow admission verifies the three required GitHub Actions checks on the exact PR head. A new admission requires agreement between the published main, the API base and the synthetic merge parents. The resulting x64 and ARM64 evidence stays bound to that frozen source. [Candidate admission](../../RedSalamanders/.github/Specs/Integration_Candidates.md#manual-native-shadow-workflow)
 2. **Main Coordinator & `ci-state` Admission (`coordinate.yml` -> `native.yml`)**:
    - Waits for **5 continuous quiet minutes** on `main`, computes cumulative input identity over meaningful Git tree blobs + `.ci/project.json` + engine SHA (prose-only commits reuse prior verdicts without hiding earlier code obligations), and records atomic state on the `ci-state` branch.
+   - Automatic admission checks the exact main SHA. An evidence-only or changelog merge that advances main can supersede a queued run with the same native digest. Confirm the admitted commit and run in `ci-state` and check the actual native job outcomes when reading qualification.
 3. **Dual-Architecture Release Qualification & Production**:
    - Native `x64` and `ARM64` Release test builds run normal regression suites + active Release failure-detection negative controls (`queue: max`, non-cancelling).
    - **Global AND Gate**: Both architectures must pass before either `ProductionOnly` Release build/package smoke job begins.
