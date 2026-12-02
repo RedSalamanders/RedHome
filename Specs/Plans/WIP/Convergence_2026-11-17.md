@@ -12,6 +12,8 @@
 
 Start with the published main and PR head for the repository in the row. Check existing branches and worktrees for the same change. Refresh any PR or CI result before acting on it. Keep each product change in its owning repository with its Changes fragment. Group compatible steps for one native qualification on the combined source. RedHome uses its documentation validator. [Test ledger](Convergence_2026-11-17/DeferredTests.md)
 
+The [ecosystem audit remediation plan](Convergence_2026-11-17/EcosystemAuditRemediation_2026-12-01.md) routes the findings from the 1 December review to their owners and records the completed CI and RedMonitor work.
+
 | Work | Owner and next action | Evidence to advance |
 | --- | --- | --- |
 | **Skills and discovery** · CV-2-12, 13 and CV-3-05, 08 | All four harnesses completed the read-back. RedHome #46 routes performance work to the shared skill. RedSalamander #244 retired its last two duplicate packages and completed CV-2-12. | RedSalamander #326 published shared guidance validation. The four-harness read-back and the published scope evidence are recorded. [Harness acceptance](#phase-3-discovery-in-every-harness-and-outside-redhome) · [RedSalamander #244](https://github.com/RedSalamanders/RedSalamander/pull/244) · [RedSalamander #326](https://github.com/RedSalamanders/RedSalamander/pull/326) |
