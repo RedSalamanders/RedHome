@@ -22,7 +22,7 @@ All sibling repositories live beside `RedHome` (`..`):
 - [wiki/Glossary.md](wiki/Glossary.md) — Canonical RedSalamanders vocabulary.
 - [wiki/Working-From-RedHome.md](wiki/Working-From-RedHome.md) — Session start, per-repository command map, branch and worktree conventions, and harness discovery.
 - [wiki/Skill-Catalog.md](wiki/Skill-Catalog.md) — Every shared and repository-local skill, routed by task.
-- [Specs/Plans/WIP/README.md](Specs/Plans/WIP/README.md) — Active cross-repository plans (currently the convergence plan).
+- [Specs/Plans/WIP/README.md](Specs/Plans/WIP/README.md) — Active cross-repository plans.
 
 ## Mandatory Ecosystem Rules
 

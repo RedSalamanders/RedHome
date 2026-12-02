@@ -2,9 +2,9 @@
 
 **ACTIVE · planned 1 December 2026 on local `1448806` with published #240 evidence reviewed**
 
-RedHome owns the audit routing, shared guidance and evidence index. The engine and native products own their changes and qualification. Use the existing convergence queue and keep its item and evidence identities. Review the current published main, receiving plan, and owning spec before changing a status. [Cross-repository remediation](EcosystemAuditRemediation_2026-12-01.md) · [Convergence queue](../Convergence_2026-11-17.md#implementation-queue) · [Published #240 evidence](https://github.com/RedSalamanders/RedHome/pull/240)
+RedHome owns the audit routing, shared guidance and evidence index. The engine and native products own their changes and qualification. Keep the archived convergence item and evidence identities when routing the active audit. Review the current published main, receiving plan, and owning spec before changing a status. [Cross-repository remediation](EcosystemAuditRemediation_2026-12-01.md) · [Convergence queue](../../Done/Convergence_2026-11-17.md#implementation-queue) · [Published #240 evidence](https://github.com/RedSalamanders/RedHome/pull/240)
 
-On 2 December, the shared CI pin and RedMonitor audit reached their recorded acceptance. The convergence ledger separately records RedSalamander's D25 acceptance. RH-01–RH-06 below retain their own checks. [Published pin and convergence evidence](https://github.com/RedSalamanders/RedHome/pull/244) · [D25 evidence](DeferredTests.md#d25-portable-launcher-acceptance) · [RedMonitor closeout](../../../../../RedMonitor/Specs/Plans/Done/EcosystemAuditRemediation_2026-12-01.md)
+On 2 December, the shared CI pin and RedMonitor audit reached their recorded acceptance. The convergence ledger separately records RedSalamander's D25 acceptance. RH-01–RH-06 below retain their own checks. [Published pin and convergence evidence](https://github.com/RedSalamanders/RedHome/pull/244) · [D25 evidence](../../Done/Convergence_2026-11-17/DeferredTests.md#d25-portable-launcher-acceptance) · [RedMonitor closeout](../../../../../RedMonitor/Specs/Plans/Done/EcosystemAuditRemediation_2026-12-01.md)
 
 ## RH-01 Make RedHome validation reproducible
 
@@ -19,7 +19,7 @@ On 2 December, the shared CI pin and RedMonitor audit reached their recorded acc
 - [ ] **H-09 and CV-5-07.** Keep JSON5/BOM adoption, each product's permitted values, and finite-value violations separate. Public restore parameters were explicitly preserved. Inspect shared helper use, parity and exact pending clean-restore evidence to decide what remains.
 - [ ] **C-11 and D25.** Record the evaluated CRT choices and purpose of the RedXe launcher and AV camera helpers. Preserve D25's existing RedSalamander bootstrap and production acceptance scope.
 - [ ] **D21 and the Ghostty gate.** Preserve #435's missing exact pre-merge native receipt as a named exception. Keep #472's ZIP failure, #474's settings child failure, and newer #478 replay as separate source-bound results. Route the Ghostty advisory discrepancy to the exact terminal lock and publication contract, including the authorized disposition.
-- Each adjusted row should identify the owning spec, exact accepted change, and replay for each open result. Keep implementation, eligible D21 deferral, and production qualification visible. [Divergence register](DivergenceRegister.md) · [D21](../Convergence_2026-11-17.md#decided) · [Evidence ledger](DeferredTests.md)
+- Each adjusted row should identify the owning spec, exact accepted change, and replay for each open result. Keep implementation, eligible D21 deferral, and production qualification visible. [Divergence register](../../Done/Convergence_2026-11-17/DivergenceRegister.md) · [D21](../../Done/Convergence_2026-11-17.md#decided) · [Evidence ledger](../../Done/Convergence_2026-11-17/DeferredTests.md)
 
 ## RH-03 Refresh stale wiki facts and normalize portable references
 
@@ -45,7 +45,7 @@ On 2 December, the shared CI pin and RedMonitor audit reached their recorded acc
 ## RH-05 Keep the active evidence queue concise
 
 - [ ] Create a small open-obligation view keyed by owner and exact input scope. Relocate completed chronology only when its source identity, receipts, failed verdicts and inbound anchors remain accessible. Keep immutable archive links where needed and avoid asserting completion from migration of text.
-- A reader must be able to locate the active item, its next receipt and the earlier run from the current queue. [Convergence plan](../Convergence_2026-11-17.md) · [Test ledger](DeferredTests.md)
+- A reader must be able to locate the active item, its next receipt and the earlier run from the current queue. [Convergence plan](../../Done/Convergence_2026-11-17.md) · [Test ledger](../../Done/Convergence_2026-11-17/DeferredTests.md)
 
 ## RH-06 Report workspace freshness and hosted evidence explicitly
 

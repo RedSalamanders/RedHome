@@ -35,7 +35,7 @@ Guidance, specification and formatting commands by repository.
 | `RedSalamanders/.github` | `./Tests/Test-Engine.ps1 -TestRoot <marked root>` | n/a | [Shared-CI-Engine.md](Shared-CI-Engine.md) |
 | `RedHome` | `pwsh -NoProfile -File .\validate.ps1 -CheckSiblings` | n/a | [README.md](../README.md) |
 
-All six native products also publish `.\validate-skills.ps1` for guidance validation. The convergence plan tracks the remaining native evidence for the common build, test, restore and packaging commands. [Qualification and acceptance](../Specs/Plans/WIP/Convergence_2026-11-17.md#closeout-criteria)
+All six native products also publish `.\validate-skills.ps1` for guidance validation. The archived convergence plan records the adoption and qualification evidence for the common build, test, restore and packaging commands. [Qualification and acceptance](../Specs/Plans/Done/Convergence_2026-11-17.md#closeout-criteria)
 
 ## Branches, Pull Requests, And Changelog Folds
 
@@ -43,7 +43,7 @@ All six native products also publish `.\validate-skills.ps1` for guidance valida
 - One focused branch per change. The prevailing name is `ej/<topic>-<yyyymmdd>`; `RedMonitor` requires the `ej/` prefix.
 - Each native product change adds one dated fragment under `Changes/` and never edits `CHANGELOG.md`. After the merge, `Tools/Submit-ChangelogFold.ps1` opens its own `changelog/fold-*` pull request.
 - The shared product PR checks are compiler-free. Main native qualification starts after five continuous quiet minutes. Read the admitted source and result from `ci-state`. A later documentation or changelog fold can advance main without a new native run.
-- GitHub retires merged PR heads automatically. Before retiring a local branch, including a changelog fold, verify its exact tip, upstream merge, owning worktree and unpublished commits or evidence. Record any private material in an approved recovery location. [Phase 0 recovery record](../Specs/Plans/WIP/Convergence_2026-11-17/CleanupRunbook.md)
+- GitHub retires merged PR heads automatically. Before retiring a local branch, including a changelog fold, verify its exact tip, upstream merge, owning worktree and unpublished commits or evidence. Record any private material in an approved recovery location. [Phase 0 recovery record](../Specs/Plans/Done/Convergence_2026-11-17/CleanupRunbook.md)
 - `RedHome` itself has no `Changes/` workflow; its gate is `validate.ps1` locally and the `Validate RedHome` workflow, which also checks out every sibling and runs `validate.ps1 -CheckSiblings` on pull requests, on `main`, and weekly.
 
 ## Worktrees
@@ -88,7 +88,7 @@ The following manifest uses a checkout at `D:\RedHome`.
 }
 ```
 
-For a change to discovery, open fresh sessions in both RedHome and a consumer. In Claude Code, Codex, GitHub Copilot and Antigravity, list the shared skills, open the expected skill and read one of its product facts. Record the skill, source/version, product-specific answer and any discovery failure. The convergence plan gives the [full parity matrix](../Specs/Plans/WIP/Convergence_2026-11-17.md#phase-3-discovery-in-every-harness-and-outside-redhome).
+For a change to discovery, open fresh sessions in both RedHome and a consumer. In Claude Code, Codex, GitHub Copilot and Antigravity, list the shared skills, open the expected skill and read one of its product facts. Record the skill, source/version, product-specific answer and any discovery failure. The convergence plan gives the [full parity matrix](../Specs/Plans/Done/Convergence_2026-11-17.md#phase-3-discovery-in-every-harness-and-outside-redhome).
 
 Without the install, open the session in `RedHome`, or clone `RedHome` beside the repository and point the agent at `../RedHome/AGENTS.md`.
 
@@ -107,15 +107,15 @@ A hosted coding agent, a fresh checkout or a CI job can start with only the prod
 
 ### Plan and owner decisions
 
-The plan records the cross-repository rollout and its acceptance criteria. The decisions cover DxUi API 6, qualification deferrals and product behavior. [Plan](../Specs/Plans/WIP/Convergence_2026-11-17.md) · [Owner decisions](../Specs/Plans/WIP/Convergence_2026-11-17.md#decided)
+The plan records the cross-repository rollout and its acceptance criteria. The decisions cover DxUi API 6, qualification deferrals and product behavior. [Plan](../Specs/Plans/Done/Convergence_2026-11-17.md) · [Owner decisions](../Specs/Plans/Done/Convergence_2026-11-17.md#decided)
 
 ### Divergence register
 
-The register records the owner and disposition of each difference across the products. [Divergence register](../Specs/Plans/WIP/Convergence_2026-11-17/DivergenceRegister.md)
+The register records the owner and disposition of each difference across the products. [Divergence register](../Specs/Plans/Done/Convergence_2026-11-17/DivergenceRegister.md)
 
 ### Qualification and replays
 
-The ledger retains the exact tested sources, qualification results and replay owners. [Test ledger](../Specs/Plans/WIP/Convergence_2026-11-17/DeferredTests.md)
+The ledger retains the exact tested sources, qualification results and replay owners. [Test ledger](../Specs/Plans/Done/Convergence_2026-11-17/DeferredTests.md)
 
 ## Keeping RedHome Current
 
