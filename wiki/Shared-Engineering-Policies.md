@@ -5,6 +5,7 @@ This page summarizes shared engineering policies and current repository exceptio
 ## 1. Native Compiler & Warning Policy (`2026-10-28`)
 The shared compiler, linker, CRT and PDB settings apply across all six native repositories. The profile records the reviewed toolchain and product exceptions. [Native build profiles](https://github.com/RedSalamanders/.github/blob/e513a50b3aea60d86f41054188537fb7b418bac6/Specs/NativeBuildProfiles.md)
 - RedSalamander's `RedLauncher.exe` uses the static CRT for its portable WinGet bootstrap. Verify a clean extraction and alias startup on x64 and native ARM64. [WinGet integration](../../RedSalamander/Specs/Installer/WingetIntegration.md)
+- Documented public commands and advertised aliases provide noninteractive `--help` in Release. Verify help in a clean extraction and through each installed WinGet alias. [Shared packaging guidance](../.agents/skills/native-build/SKILL.md#packaging)
 - **Private MSVC Metadata Endpoints**: Local `build.ps1` launchers invoke `.ci-engine/Tools/Modules/Ci.Policy.psm1` (`Invoke-CiNativeCommand` / `Set-CiNativeProcessEnvironment`) so each MSBuild child tree receives a private `_MSPDBSRV_ENDPOINT_` without mutating the parent shell.
 
 ## 2. Ownership, Exceptions & Failure Policy
