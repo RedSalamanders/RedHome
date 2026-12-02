@@ -83,8 +83,11 @@ buf[(r.size < max) ? r.size : max] = L'\0';
 Enforce member naming and reserved-identifier hygiene via a repository-root `.clang-tidy`:
 
 ```yaml
+---
 Checks: '-*,bugprone-reserved-identifier,readability-identifier-naming'
-HeaderFilterRegex: '^(?:Common|RedTilde|RedPrism|RedXe|RedMonitor|RedSalamander|DxUi|src|include|Tests)/.*'
+WarningsAsErrors: 'bugprone-reserved-identifier,readability-identifier-naming'
+HeaderFilterRegex: '(^|[/\\])(Common|RedTilde|Tests)[/\\].*\.(h|hpp|inl)$'
+ExcludeHeaderFilterRegex: '(^|[/\\])(ThirdParty|External|legacy|\.ci-engine|\.build[/\\](dependencies|vcpkg_installed))[/\\]'
 CheckOptions:
   - key: readability-identifier-naming.PrivateMemberCase
     value: camelBack
@@ -98,7 +101,12 @@ CheckOptions:
     value: camelBack
   - key: readability-identifier-naming.IgnoreMainLikeFunctions
     value: true
+...
 ```
+
+This example uses RedTilde's roots. Use the approved first-party roots and imported-header exclusions in your
+project's configuration. The pinned engine's `Tools/Test-MemberNaming.ps1` checks those rules in compiler-free
+PR CI. Pass a compilation database from the native profile and selected source files to check actual declarations.
 
 ## Code Style
 
