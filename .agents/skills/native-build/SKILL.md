@@ -40,7 +40,8 @@ Every build, clean, and rebuild preflights the outputs the selected profile repl
 
 - Packaging is a separate Release operation, never a default build step, and it never packages Debug. Package only after validation.
 - The package is staged under `.build/` and never committed, with the app-local Visual C++ runtime, the dependency DLLs the import table names, and their notices.
-- A clean extraction of the package must start with a system-only `Path`, at least `--help` and the hidden WARP self-test.
+- Each documented public command-line entry point and every advertised alias accepts `--help` in Release. Print usage to stdout and exit with code 0 before opening a window or initializing settings, recovery, or other application state.
+- In a clean extraction with a system-only `Path`, verify nonempty help on stdout and exit code 0 for each packaged public command. Run the product's hidden production smoke, using WARP where required. Before WinGet submission, verify the same help behavior through each installed alias on every declared native architecture.
 
 ## Diagnosing A Failure
 
