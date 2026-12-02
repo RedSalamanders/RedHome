@@ -1555,6 +1555,21 @@ The isolated retries passed their selected cases. The original failures and the 
 
 At 12:31 CET both Release build steps had passed and both normal regression and assertion jobs were running. The admission record and the fold preserve which native inputs the run used. [x64 job](https://github.com/RedSalamanders/RedSalamander/actions/runs/46851095076/job/143356206155) · [ARM64 job](https://github.com/RedSalamanders/RedSalamander/actions/runs/46851095076/job/143356206150)
 
+#### Grouped Release regression and production
+
+Both test-enabled Release builds at `33d81c2e7ce6d804b7c21afe64a2038f146d523a` recorded zero warnings and errors. The source-bound test gate accepted both full normal Release regressions and assertion probes, with zero failures and zero unexpected skips. [Grouped replay](https://github.com/RedSalamanders/RedSalamander/actions/runs/46851095076) · [Test gate](https://github.com/RedSalamanders/RedSalamander/actions/runs/46851095076/job/143448680296)
+
+| Platform | Executed cases | Expected skips | Verified regression artifact |
+| --- | ---: | ---: | --- |
+| x64 | 3,074 | 74 | [`15602380227`](https://github.com/RedSalamanders/RedSalamander/actions/runs/46851095076/artifacts/15602380227) · `3baff0e20621429ecb39ac061700bc49fe162213f85ee28be433d6a74cde879d` |
+| ARM64 | 3,075 | 73 | [`15602010174`](https://github.com/RedSalamanders/RedSalamander/actions/runs/46851095076/artifacts/15602010174) · `331dcb6834047b6263215f028ae80164c40d84870a58db3613289ae5e99a4fc0` |
+
+The original ARM64 evidence on #479 recorded 965 passing Commands cases and 294 passing File Operations cases. The three named Commands witnesses and all six earlier loopback failures passed. Of the 22 previously aborted File Operations cases, 18 passed and four reached their declared prerequisite checks. [Verified ARM64 evidence](https://github.com/RedSalamanders/RedSalamander/actions/runs/46851095076/artifacts/15601029557)
+
+The remaining D21 scopes at `33d81c2e7ce6d804b7c21afe64a2038f146d523a` are `FileOps_SameProviderBridgeDestinationStorage` with an authorized alternate volume and `R0fSmb_NestedTreeCopyToShare`, `R0fSmb_BridgeTreeCopyToShare` and `R0fSmb_ManagedMoveTreeToShare` with a configured SMB primary. The operator owns those focused environment-dependent replays. The hosted normal Release gate is complete, and the original failures and results stay attached to their own source.
+
+Both production jobs started at 13:07 CET. Verify the original production receipts and both nested ZIPs from this admission. D25 and installed-alias acceptance remain operator-owned. [x64 production](https://github.com/RedSalamanders/RedSalamander/actions/runs/46851095076/job/143448919036) · [ARM64 production](https://github.com/RedSalamanders/RedSalamander/actions/runs/46851095076/job/143448919047)
+
 #### Published root validation and pins
 
 On 29 November the published commit trees confirmed `validate.ps1`, `validate-skills.ps1` and `validate-specs.ps1` at all six product roots. The RedSalamander root dispatcher includes the governed specification inventory. Its compiler-free Static run at `b2fdb3a8395147ea9419fcb9e8871e639ca56581` found zero blocking issues. E-01 is complete. Native coverage of the other entry points remains in CV-6-06.
