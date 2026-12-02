@@ -26,7 +26,7 @@ The shared compiler, linker, CRT and PDB settings apply across all six native re
 - **Interactive Desktop Lease**: Focus-taking suites (`DxUi -Interactive`, `RedTilde` interactive captures, `RedSalamander` `RequiresInteractiveDesktop`) require explicit agreement from the user at the desktop, display a non-activating warning banner, and restore foreground window, focus, and cursor on exit.
 - **Screenshots**: Always use each app's deterministic hidden/non-activating harness capture—never Computer Use or manual desktop screenshots.
 
-For the convergence initiative, D21 permits recording deferred tests after the applicable warning-free compilation and PR checks. Bind every deferral to source, scope, owner and replay. [Convergence test ledger](../Specs/Plans/WIP/Convergence_2026-11-17/DeferredTests.md)
+For the convergence initiative, D21 permits recording deferred tests after the applicable warning-free compilation and PR checks. Bind every deferral to source, scope, owner and replay. [Convergence test ledger](../Specs/Plans/Done/Convergence_2026-11-17/DeferredTests.md)
 
 ## 6. Critical Normative Rule: Allowed Write Locations Only (Fail Closed)
 - **Critical Normative Rule**: Code, tools, tests, scripts, and AI agents **DO NOT HAVE THE RIGHT** to create, modify, or delete files outside explicitly authorized locations:
@@ -37,11 +37,11 @@ For the convergence initiative, D21 permits recording deferred tests after the a
 - **Fail closed**: Matching directory names, bare environment variables (`*TEST_ROOT`), or low disk space never grant authorization; every test runner, capture harness, and script MUST fail closed before creating or writing any file.
 - Never create scratch, caches, evidence, copied checkouts, or sibling output folders at a drive root.
 - Only `<Project>.Perf` (such as `D:\RedSalamander.Perf`) is permitted at a drive root, and only after explicit user authorization of the exact path. Never traverse junctions during cleanup or leave compatibility junctions at forbidden old drive-root paths.
-- D14 authorizes the specific private recovery folder `D:\Archive\RedSalamanders-20261117`. Preserve its historical bundles under their original names. Any newly authorized archive uses a fresh name and verified exact refs. [Phase 0 recovery record](../Specs/Plans/WIP/Convergence_2026-11-17/CleanupRunbook.md)
+- D14 authorizes the specific private recovery folder `D:\Archive\RedSalamanders-20261117`. Preserve its historical bundles under their original names. Any newly authorized archive uses a fresh name and verified exact refs. [Phase 0 recovery record](../Specs/Plans/Done/Convergence_2026-11-17/CleanupRunbook.md)
 
 ## 7. `_camelCase` Private & Protected Member Naming + `.clang-tidy` Enforcement (`H-27`)
 - **Mandatory member naming**: Private and protected non-static class/struct data members MUST use `_camelCase` (a leading `_` followed strictly by a lowercase ASCII letter `[a-z]`, pattern `_[a-z][A-Za-z0-9]*`). Trailing `name_` and unprefixed bare member names are forbidden for private/protected members.
 - **Member-scope ONLY**: Strictly ban `_Uppercase`, `__double`, and leading `_` at file, namespace, or global scope (`bugprone-reserved-identifier` / ISO C++ `[lex.name]`). Public `struct`/DTO data members remain `camelCase`.
-- **Mandatory enforcement**: Enforce via a repository-root `.clang-tidy` enabling `readability-identifier-naming` and `bugprone-reserved-identifier` (see [modern-cpp-windows](../.agents/skills/modern-cpp-windows/SKILL.md) and [cpp-style.md](../.agents/skills/modern-cpp-windows/references/cpp-style.md)). All six native repositories publish these checks for private and protected member names (`H-27`). [Divergence register H-27](../Specs/Plans/WIP/Convergence_2026-11-17/DivergenceRegister.md#h-code-conventions)
+- **Mandatory enforcement**: Enforce via a repository-root `.clang-tidy` enabling `readability-identifier-naming` and `bugprone-reserved-identifier` (see [modern-cpp-windows](../.agents/skills/modern-cpp-windows/SKILL.md) and [cpp-style.md](../.agents/skills/modern-cpp-windows/references/cpp-style.md)). All six native repositories publish these checks for private and protected member names (`H-27`). [Divergence register H-27](../Specs/Plans/Done/Convergence_2026-11-17/DivergenceRegister.md#h-code-conventions)
 
 Return to [Index.md](Index.md).
