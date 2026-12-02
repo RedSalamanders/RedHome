@@ -22,18 +22,18 @@ Refresh branches, PRs, run conclusions, and pins before starting a slice. Reuse 
 
 ## Project plans
 
-Each project owns the details and acceptance for its findings. RedSalamander, DxUi, RedTilde, RedXe and RedPrism have detailed drafts at `Specs/Plans/WIP/EcosystemAuditRemediation_2026-12-01.md` in their maintainer checkouts. Their published WIP indexes are the stable owner routes while those drafts are local.
+Each project owns the details and acceptance for its findings. The plan links open verified revisions on GitHub. The active and completed indexes track later updates.
 
 | Project | Findings and plan |
 | --- | --- |
-| RedSalamander | RS-01–RS-15. [Active plans](../../../../../RedSalamander/Specs/Plans/WIP/README.md) |
-| DxUi | DX-01–DX-14. [Active plans](../../../../../DxUi/Specs/Plans/WIP/README.md) |
-| RedTilde | RT-01–RT-11. [Active plans](../../../../../RedTilde/Specs/Plans/WIP/README.md) |
-| RedXe | RX-01–RX-10. [Active plans](../../../../../RedXe/Specs/Plans/WIP/README.md) |
-| RedPrism | RP-01–RP-11. [Active plans](../../../../../RedPrism/Specs/Plans/WIP/README.md) |
-| RedMonitor | RM-01–RM-10 completed. [Done plan and evidence](../../../../../RedMonitor/Specs/Plans/Done/EcosystemAuditRemediation_2026-12-01.md) |
+| RedSalamander | RS-01–RS-15. [Audit plan](https://github.com/RedSalamanders/RedSalamander/blob/7e0f0a1460e83c84c42579fc7c5e7cccf7085fb3/Specs/Plans/WIP/EcosystemAuditRemediation_2026-12-01.md) · [Active](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Plans/WIP/README.md) · [Done](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Plans/Done/README.md) |
+| DxUi | DX-01–DX-14. [Audit plan](https://github.com/RedSalamanders/DxUi/blob/4512aa893ae5c5b2bbf20016fa213d2297c5312f/Specs/Plans/WIP/EcosystemAuditRemediation_2026-12-01.md) · [Active](https://github.com/RedSalamanders/DxUi/blob/main/Specs/Plans/WIP/README.md) · [Done](https://github.com/RedSalamanders/DxUi/blob/main/Specs/Plans/Done/README.md) |
+| RedTilde | RT-01–RT-11. [Audit plan](https://github.com/RedSalamanders/RedTilde/blob/f1b9590966ab097b383964c66e4e0c31307cc8ec/Specs/Plans/WIP/EcosystemAuditRemediation_2026-12-01.md) · [Active](https://github.com/RedSalamanders/RedTilde/blob/main/Specs/Plans/WIP/README.md) · [Done](https://github.com/RedSalamanders/RedTilde/blob/main/Specs/Plans/Done/README.md) |
+| RedXe | RX-01–RX-10. [Audit plan](https://github.com/RedSalamanders/RedXe/blob/94a7685667d942ae04465a7bbca9edb472ef7cfb/Specs/Plans/WIP/EcosystemAuditRemediation_2026-12-01.md) · [Active](https://github.com/RedSalamanders/RedXe/blob/main/Specs/Plans/WIP/README.md) · [Done](https://github.com/RedSalamanders/RedXe/blob/main/Specs/Plans/Done/README.md) |
+| RedPrism | RP-01–RP-11. [Audit plan](https://github.com/RedSalamanders/RedPrism/blob/c6561978634a9d8d0bc240c40d52d7833e8649b6/Specs/Plans/WIP/EcosystemAuditRemediation_2026-12-01.md) · [Active](https://github.com/RedSalamanders/RedPrism/blob/main/Specs/Plans/WIP/README.md) · [Done](https://github.com/RedSalamanders/RedPrism/blob/main/Specs/Plans/Done/README.md) |
+| RedMonitor | RM-01–RM-10 completed. [Done plan and evidence](https://github.com/RedSalamanders/RedMonitor/blob/a649ad8b15530282f9915ac9c251a68170bb1a12/Specs/Plans/Done/EcosystemAuditRemediation_2026-12-01.md) |
 | RedHome | RH-01–RH-06. [Remediation](RedHomeAuditRemediation_2026-12-01.md) |
-| Shared CI engine | CI-01–CI-04 completed. [Remediation and evidence](../../../../../RedSalamanders/.github/Specs/Plans/Done/EcosystemAuditRemediation_2026-12-01.md) |
+| Shared CI engine | CI-01–CI-04 completed. [Remediation and evidence](https://github.com/RedSalamanders/.github/blob/d8ace2938e23e4a325b235bb0e567d34b255af68/Specs/Plans/Done/EcosystemAuditRemediation_2026-12-01.md) |
 
 ## 1. Contain dependency and CI issues
 
