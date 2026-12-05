@@ -11,7 +11,7 @@ Read the target repository's crash contract first; [references/repository-facts.
 
 - Install the crash handler first, right after the command line is parsed and before any window, COM, UI, or worker thread exists. Initialize every piece of crash-path state there, including the event other faulting threads wait on and the preloaded DbgHelp.
 - Initialization returns an `HRESULT` and fails startup when the crash-path state cannot be created; an application never runs without its handler.
-- Every fatal path ends in one filter: the unhandled-exception filter, `std::terminate`, the invalid-parameter handler, the pure-call handler, and `SIGABRT`. The filter writes the dump and the marker, then the process exits with the exception code.
+- Every fatal path ends in one filter: the unhandled-exception filter, `std::terminate`, the invalid-parameter handler, the pure-call handler, and `SIGABRT`. The filter writes the dump and the marker, then ends the process through the owner's exit mechanism (`TerminateProcess` with the exception/failure code in `RedPrism`, `RedTilde`, `RedXe`, `RedMonitor`, and `TerminateProcess` with `__fastfail` fallback in `RedSalamander` and `RedMonitor`'s fatal assertion helper).
 
 ## The Fault Path
 

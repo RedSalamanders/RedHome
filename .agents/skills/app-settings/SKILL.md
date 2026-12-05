@@ -15,9 +15,11 @@ Read the target repository's settings contract and schema first; [references/rep
 
 ## Reading
 
+Follow each application's `Specs/Core/Core_Settings.md` contract ([repository facts](references/repository-facts.md) links each contract and notes exceptions under `Differences To Converge`):
+
 - Loading is read-only.
-- A value of the wrong type or out of range takes that field's default or is clamped, and the rest of the document applies. An unusable value never invalidates the whole document. Only a file that cannot be parsed is invalid.
-- Unknown members are ignored on read and kept across a save: copy the parsed document into the mutable one and replace only the keys the application owns.
+- Where the contract specifies field-level fallback (for example optional host/dock preferences or version-compatible stores), a value of the wrong type or out of range takes that field's default or is clamped, and the rest of the document applies. Required structural/version fields or closed object models fail per the owning contract.
+- Unknown members follow the owning contract: preserve additive unknown members across saves where supported (`RedPrism`, `RedTilde`, and `RedXe` root/`dock` objects), while honoring closed-set object validation where specified (`RedXe` page and active plugin objects).
 - Preserve the source document's comments and byte order mark as the owning contract says.
 
 ## Invalid Files

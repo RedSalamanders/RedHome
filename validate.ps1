@@ -32,7 +32,10 @@ $skillCount = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot '.agents/ski
 Test-SharedSkillShape -Root $PSScriptRoot
 Test-PointerParity -Root $PSScriptRoot
 $wikiCount = Test-WikiIntegrity -Root $PSScriptRoot -CheckSiblings:$CheckSiblings
-if ($CheckSiblings) { Test-SiblingSkillPointer -Root $PSScriptRoot }
+if ($CheckSiblings) {
+    Test-SiblingSkillPointer -Root $PSScriptRoot
+    Test-FirstPartyGitHubBlobLinks -Root $PSScriptRoot
+}
 
 Write-Host ("RedHome validation passed ({0} skills, {1} wiki pages{2})." -f `
     $skillCount, $wikiCount, $(if ($CheckSiblings) { ', sibling links and pointers verified' } else { '' })) -ForegroundColor Green

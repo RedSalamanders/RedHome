@@ -104,9 +104,18 @@ CheckOptions:
 ...
 ```
 
-This example uses RedTilde's roots. Use the approved first-party roots and imported-header exclusions in your
-project's configuration. The pinned engine's `Tools/Test-MemberNaming.ps1` checks those rules in compiler-free
-PR CI. Pass a compilation database from the native profile and selected source files to check actual declarations.
+This example uses `RedTilde`'s roots. Each repository configures its own approved first-party `HeaderFilterRegex` and vendor `ExcludeHeaderFilterRegex` in its root `.clang-tidy`:
+
+| Repository | `HeaderFilterRegex` roots | Additional `ExcludeHeaderFilterRegex` paths |
+| --- | --- | --- |
+| `DxUi` | `src\|include\|Tests\|Samples\|Tools` | Common base (`ThirdParty\|External\|legacy\|.ci-engine\|.build[/\\](dependencies\|vcpkg_installed)`) |
+| `RedSalamander` | `Common\|Plugins\|PoC\|RedConfigure\|RedLauncher\|RedSalamander\|RedSalamanderSearchService\|Tests\|Tools` | Common base + `Tools[/\\]TerminalEngine` |
+| `RedXe` | `Common\|Plugins\|RedXe\|RedXeLauncher\|Tests` | Common base |
+| `RedPrism` | `Common\|RedPrism\|Tests` | Common base + `Common[/\\]BoundedClipper` |
+| `RedTilde` | `Common\|RedTilde\|Tests` | Common base |
+| `RedMonitor` | `src\|support\|Tests\|include[/\\]RedMonitor` | Common base |
+
+In compiler-free PR CI (`CI-04`), the pinned engine's `Tools/Test-MemberNaming.ps1` verifies the `.clang-tidy` configuration and exclusion rules without compiling. Native Clang-Tidy execution against a compilation database from an active build profile remains separate per repository owner.
 
 ## Code Style
 

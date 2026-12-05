@@ -1,11 +1,11 @@
 # RedTilde (`../RedTilde`)
 
-- **Repository**: `RedSalamanders/RedTilde` (`versionBase: 0.1`, experimental API-5 consumer; `.ci/project.json` declares Winget `RedSalamanders.RedTilde`, alias `redtilde`)
+- **Repository**: `RedSalamanders/RedTilde` (`versionBase: 1.0`, API-6 consumer; `.ci/project.json` declares Winget `RedSalamanders.RedTilde`, alias `redtilde`)
 - **Authoritative sibling docs**: [AGENTS.md](../../RedTilde/AGENTS.md), [Specs/README.md](../../RedTilde/Specs/README.md), [README.md](../../RedTilde/README.md), [capabilities.json](../../RedTilde/capabilities.json), [Active WIP](../../RedTilde/Specs/Plans/WIP/README.md)
 
 ## Overview & Architecture
 
-Native Windows Markdown writing studio (**"Words, beautifully in flow"**) built on `DxUi` API 5 (`RichTextEditor` + lossless `MarkdownSyntax`), DirectWrite, and Direct2D:
+Native Windows Markdown writing studio (**"Words, beautifully in flow"**) built on `DxUi` API 6 (`RichTextEditor` + lossless `MarkdownSyntax`), DirectWrite, and Direct2D:
 
 - **Single Authoritative Document (`RedTilde/`)**: Switching between **Compose** (`Ctrl+1`), **Source** (`Ctrl+2`), and **Split** (`Ctrl+3`) never serializes rendered view state; the rich editor owns the single authoritative Markdown buffer, ACP selection, and undo/redo history. Split's source pane and equation inspectors are read-only derived mirrors.
 - **Unicode File Safety & Recovery (`Common/`)**:
