@@ -45,21 +45,13 @@ Quick build commands:
 .\build.ps1 -Rebuild -MaxCpuCount 4
 ```
 
-| Parameter | Values | Default |
-|-----------|--------|---------|
-| `-Configuration` | Debug, Release, ASan Debug | Debug |
-| `-Platform` | x64, ARM64 | x64 |
-| `-ProjectName` | RedSalamander, Common, FileSystem | All projects |
-| `-Clean` | Switch | False |
-| `-Rebuild` | Switch | False |
-| `-MaxCpuCount` | 0-256 | 0 (MSBuild default) |
-| `-Analyze` | Isolated first-party MSVC diagnostic build | False |
+Run `Get-Help ./build.ps1` in `RedSalamander` for the current mutable parameter set and defaults. [Build toolchain](../../../../../RedSalamander/Specs/Build/Build_Toolchain.md)
 
-RedSalamander uses fresh application, plugin, language and intermediate paths under `.build/analysis/<run-id>/` for `-Analyze`. Use the ordinary source profile options. The analysis build excludes Clean, Rebuild, SDK, packaging and production or official Release actions. [Build toolchain](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Build/Build_Toolchain.md#diagnostic-code-analysis)
+RedSalamander uses fresh application, plugin, language and intermediate paths under `.build/analysis/<run-id>/` for `-Analyze`. Use the ordinary source profile options. The analysis build excludes Clean, Rebuild, SDK, packaging and production or official Release actions. [Build toolchain](../../../../../RedSalamander/Specs/Build/Build_Toolchain.md#diagnostic-code-analysis)
 
-For ASan Debug, restore the selected platform with `restore.ps1 -Configuration 'ASan Debug'` or `vcpkg-install.ps1 -Asan`. The instrumented `<platform>-windows-asan` triplet has a separate installed path. [Build toolchain](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Build/Build_Toolchain.md)
+For ASan Debug, restore the selected platform with `restore.ps1 -Configuration 'ASan Debug'` or `vcpkg-install.ps1 -Asan`. The instrumented `<platform>-windows-asan` triplet has a separate installed path. [Build toolchain](../../../../../RedSalamander/Specs/Build/Build_Toolchain.md)
 
-- **Output locations**: Debug: `.build\x64\Debug\*.exe, *.dll`; Release: `.build\x64\Release\*.exe, *.dll`; Debug (ARM64): `.build\ARM64\Debug\*.exe, *.dll`; Release (ARM64): `.build\ARM64\Release\*.exe, *.dll`.
+- **Output locations**: Debug: `.build\x64\Debug\*.exe, *.dll` (`ARM64`: `.build\ARM64\Debug\*.exe, *.dll`); Release: `.build\x64\Release\*.exe, *.dll` (`ARM64`: `.build\ARM64\Release\*.exe, *.dll`); ASan Debug: `.build\x64\ASan Debug\*.exe, *.dll` (`ARM64`: `.build\ARM64\ASan Debug\*.exe, *.dll`). All configurations place intermediates under `.build\Intermediate\<Platform>\<Configuration>\<Project>\`.
 - **Build order**: **Common** (shared library, no dependencies), **FileSystem** (plugin, no dependencies), then **RedSalamander** (main app; depends on Common and the solution's plugins/search service).
 - **RedMonitor is independent.** Ordinary builds verify the vendored Client.h, license and immutable lock locally; they never clone/build/stage a viewer. Use Tools/Update-RedMonitorClient.ps1 only for an explicit reviewed header update. Debug may launch an installed production Release helper; the consumer package contains only the client notice. See Specs/Core/Core_RedSalamanderMonitor.md.
 - **Visual Studio build**: open `RedSalamander.sln` in the toolchain that `Specs/Build/Build_Toolchain.md` requires, select the configuration/platform declared by the current solution and its qualification contract, then Build → Build Solution (Ctrl+Shift+B).
@@ -153,7 +145,7 @@ Validation examples:
 ```powershell
 .\Tools\Run-AllTests.ps1 -Suite Full -ValidationMode Fresh -BuildNumber 1
 .\Tools\Run-AllTests.ps1 -Suite Full -ValidationMode Resume -ResumeFrom <run-id> -SkipBuild
-.\Tools\Run-AllTests.ps1 -Suite Full -ValidationMode Affected -ImpactBase origin/master
+.\Tools\Run-AllTests.ps1 -Suite Full -ValidationMode Affected -ImpactBase origin/main
 ```
 
 The executable build summary is printed exactly once after all selected build/package work and receipt publication. Every `Run:` line must remain copy/paste executable.
@@ -195,7 +187,7 @@ The executable build summary is printed exactly once after all selected build/pa
 
 ### Required validation loop
 
-For perf-sensitive work, follow the [test-evidence workflow](../../test-evidence/SKILL.md#performance-evidence). After a successful build, run the deterministic selftest or scenario for the changed subsystem and confirm that its archived run appears under `Specs/TestRuns/`. Compare the baseline and candidate runs before claiming an improvement. When the work finishes a plan, move it to `Specs/Plans/Done/` and update the authoritative subsystem spec or repo guidance with the lasting requirement. RedSalamander owns the scenarios and evidence rules in `Specs/Testing/Testing_PerformanceValidation.md` and `Specs/TestRuns/README.md`.
+For perf-sensitive work, follow the [test-evidence workflow](../../test-evidence/SKILL.md#performance-evidence). After a successful build, run the deterministic selftest or scenario for the changed subsystem and archive curated evidence under `Measurements/TestRuns/` (historical records remain under `Specs/TestRuns/`). Compare the baseline and candidate runs before claiming an improvement. When the work finishes a plan, move it to `Specs/Plans/Done/` and update the authoritative subsystem spec or repo guidance with the lasting requirement. RedSalamander owns the scenarios and evidence rules in `Specs/Testing/Testing_PerformanceValidation.md`, `Measurements/TestRuns/README.md`, and `Specs/TestRuns/README.md`.
 
 ## RedXe
 
@@ -247,7 +239,7 @@ Read the validation section of the owning normative spec before choosing the fin
 
 ## RedTilde
 
-Use `build.ps1 -Platform x64|ARM64 -Configuration Debug|Release|'ASan Debug'`. Restore through `restore-dxui.ps1`; it discovers Visual Studio and fingerprints the exact library/compiler. Never compile the sibling checkout or repair a pin mismatch by resetting it. Check selected output process locks without killing apps. Keep build logs and test receipts separate. Cross-build success does not establish native runtime support. Package only after validation; retain dependency notices and the experimental-capability note.
+`RedTilde` is `v1.0` (`versionBase: 1.0`, `DxUi` API 6 consumer). Use `build.ps1 -Platform x64|ARM64 -Configuration Debug|Release|'ASan Debug'` (run `Get-Help ./build.ps1` for current switches). Restore through `restore-dxui.ps1`; it discovers Visual Studio and fingerprints the exact library/compiler. Never compile the sibling checkout or repair a pin mismatch by resetting it. Check selected output process locks without killing apps. Keep build logs and test receipts separate. Cross-build success does not establish native runtime support. Package only after validation; retain dependency notices and current capability status in `capabilities.json`.
 
 ## RedMonitor
 
@@ -257,11 +249,11 @@ Use `build.ps1 -Platform x64|ARM64 -Configuration Debug|Release|'ASan Debug'`. R
 ./package.ps1 -Platform x64 -Configuration Release
 ```
 
-The ARM64 command cross-builds on x64; it does not run ARM64 tests. Packaging is a separate Release operation, not a default build step. Verify the owning profile matrix, dependency closure and receipts separately; do not borrow sibling outputs or terminate independently launched apps. Outputs stay beneath the repository `.build`.
+`package.ps1` takes `-Platform` (`x64` or `ARM64`) and `-Configuration` (`Release` default; `Debug` and `ASan Debug` diagnostic packages; run `Get-Help ./package.ps1` for current switches). The ARM64 command cross-builds on x64; it does not run ARM64 tests. Packaging is a separate Release operation, not a default build step. Verify the owning profile matrix, dependency closure and receipts separately; do not borrow sibling outputs or terminate independently launched apps. Outputs stay beneath the repository `.build`.
 
 ## DxUi
 
-- Use root build.ps1 and test.ps1. Select x64/ARM64 and Debug/Release/ASan Debug explicitly. Build the single DxUi.lib and run the Foundation, controls and embedded suites; Foundation alone does not validate control or rendering changes. Cross-build receipts must not imply native execution.
+- Use root `validate.ps1` (which runs `validate-skills.ps1`, `validate-specs.ps1`, `validate-dependencies.ps1`, `validate-test-port.ps1`, `validate-build-matrix.ps1`, and `Tools/tests/Invoke-ToolingTests.ps1`), `build.ps1`, and `test.ps1`. Select x64/ARM64 and Debug/Release/ASan Debug explicitly. Build the single DxUi.lib and run the Foundation, controls and embedded suites; Foundation alone does not validate control or rendering changes. Cross-build receipts must not imply native execution.
 - Restore with `vcpkg-install.ps1` first. It builds the dependencies with the Visual Studio installation and default MSVC toolset that build.ps1's MSBuild uses, through an overlay triplet it writes under the output root (`vcpkg-triplets/<platform>/<triplet>.cmake`; the first restore after a change rebuilds the packages). It prints the installation and toolset it pinned; a restore that fails starts at the first vcpkg configure log under `vcpkg_buildtrees`, and a missing or malformed `VC/Auxiliary/Build/Microsoft.VCToolsVersion.default.txt` fails before vcpkg runs.
 - The installer prepares a complete Git checkout on main and on the supported `maintenance/api4` line. It completes an older partial checkout before extracting versioned ports. Consumers pinned to earlier revisions use the restore behavior of their own lock.
 - Iterate on one control test with `test.ps1 -Suites <Suite> -Tests <Name>` (`DxUi.ControlTests.exe --suite=<Suite> --test=<Name>`); an unknown name fails the run, and a filtered run never replaces a suite's receipt. Register every new control test as `DXUI_RUN_TEST(TestName);` in its suite runner so the filter can select it and the watchdog can bound it: a test that outlives its deadline (300 s; `--test-timeout=<seconds>`, `test.ps1 -TestTimeout`, 0 off) ends the run with `TIMEOUT: <TestName> after <N> s` and exit code 124. A driver thread of a blocking menu starts with `DismissMenusIfDriverFails`.

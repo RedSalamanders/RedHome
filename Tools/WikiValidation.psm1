@@ -41,6 +41,37 @@ function Test-PointerParity {
     if ($copilotText -notmatch '\[\.\./AGENTS\.md\]\(\.\./AGENTS\.md\)') { throw '.github/copilot-instructions.md must link directly to [../AGENTS.md](../AGENTS.md).' }
 }
 
+function Get-RedHomeMarkdownFiles {
+    param([Parameter(Mandatory)][string]$RootFull)
+
+    $files = [Collections.Generic.List[IO.FileInfo]]::new()
+    foreach ($rel in @('README.md', 'AGENTS.md', 'CLAUDE.md', '.github/copilot-instructions.md')) {
+        $full = Join-Path $RootFull $rel
+        if ([IO.File]::Exists($full)) {
+            $files.Add([IO.FileInfo]::new($full))
+        }
+    }
+    $skillsDir = Join-Path $RootFull '.agents/skills'
+    if ([IO.Directory]::Exists($skillsDir)) {
+        foreach ($sf in @(Get-ChildItem -LiteralPath $skillsDir -Recurse -Filter '*.md' -File -Force)) {
+            $files.Add($sf)
+        }
+    }
+    $wikiDir = Join-Path $RootFull 'wiki'
+    if ([IO.Directory]::Exists($wikiDir)) {
+        foreach ($wf in @(Get-ChildItem -LiteralPath $wikiDir -Filter '*.md' -File -Force | Sort-Object Name)) {
+            $files.Add($wf)
+        }
+    }
+    $specsDir = Join-Path $RootFull 'Specs'
+    if ([IO.Directory]::Exists($specsDir)) {
+        foreach ($pf in @(Get-ChildItem -LiteralPath $specsDir -Recurse -Filter '*.md' -File -Force)) {
+            $files.Add($pf)
+        }
+    }
+    return $files
+}
+
 function Test-WikiIntegrity {
     [CmdletBinding()]
     param(
@@ -74,22 +105,7 @@ function Test-WikiIntegrity {
         }
     }
 
-    $markdownFiles = [Collections.Generic.List[IO.FileInfo]]::new()
-    foreach ($rel in @('README.md', 'AGENTS.md', 'CLAUDE.md', '.github/copilot-instructions.md')) {
-        $markdownFiles.Add([IO.FileInfo]::new((Join-Path $rootFull $rel)))
-    }
-    foreach ($sf in @(Get-ChildItem -LiteralPath (Join-Path $rootFull '.agents/skills') -Recurse -Filter '*.md' -File -Force)) {
-        $markdownFiles.Add($sf)
-    }
-    foreach ($wf in $wikiFiles) {
-        $markdownFiles.Add($wf)
-    }
-    $specsDir = Join-Path $rootFull 'Specs'
-    if ([IO.Directory]::Exists($specsDir)) {
-        foreach ($pf in @(Get-ChildItem -LiteralPath $specsDir -Recurse -Filter '*.md' -File -Force)) {
-            $markdownFiles.Add($pf)
-        }
-    }
+    $markdownFiles = Get-RedHomeMarkdownFiles -RootFull $rootFull
 
     $failures = [Collections.Generic.List[string]]::new()
     foreach ($file in $markdownFiles) {
@@ -120,6 +136,86 @@ function Test-WikiIntegrity {
 
     if ($failures.Count) { throw ($failures -join "`n") }
     return $wikiFiles.Count
+}
+
+function Test-FirstPartyGitHubBlobLinks {
+    <#
+    .SYNOPSIS
+    Verifies first-party RedSalamanders GitHub blob links against local sibling Git checkouts without network access.
+    #>
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][string]$Root)
+
+    $rootFull = [IO.Path]::GetFullPath($Root).TrimEnd([IO.Path]::DirectorySeparatorChar, [IO.Path]::AltDirectorySeparatorChar)
+    $workspace = [IO.Path]::GetFullPath((Join-Path $rootFull '..'))
+    $repoMap = @{
+        'RedHome'       = $rootFull
+        'DxUi'          = Join-Path $workspace 'DxUi'
+        'RedSalamander' = Join-Path $workspace 'RedSalamander'
+        'RedXe'         = Join-Path $workspace 'RedXe'
+        'RedPrism'      = Join-Path $workspace 'RedPrism'
+        'RedTilde'      = Join-Path $workspace 'RedTilde'
+        'RedMonitor'    = Join-Path $workspace 'RedMonitor'
+        '.github'       = Join-Path (Join-Path $workspace 'RedSalamanders') '.github'
+    }
+
+    $markdownFiles = Get-RedHomeMarkdownFiles -RootFull $rootFull
+    $pattern = 'https://github\.com/RedSalamanders/(?<repo>[^/\s)#]+)/blob/(?<ref>[^/\s)#]+)/(?<path>[^)\s#]+)'
+    $failures = [Collections.Generic.List[string]]::new()
+    $checked = @{}
+    $mainRefCache = @{}
+
+    foreach ($file in $markdownFiles) {
+        $raw = [IO.File]::ReadAllText($file.FullName, [Text.UTF8Encoding]::new($false, $true))
+        $prose = try { Remove-MarkdownCode $raw } catch { $failures.Add("$($file.FullName): $($_.Exception.Message)"); continue }
+        foreach ($m in [regex]::Matches($prose, $pattern)) {
+            $repo = $m.Groups['repo'].Value
+            $ref = $m.Groups['ref'].Value
+            $path = $m.Groups['path'].Value
+
+            if (-not $repoMap.ContainsKey($repo)) {
+                $failures.Add("$($file.FullName): unknown first-party GitHub repository '$repo' in '$($m.Value)'")
+                continue
+            }
+
+            $repoPath = $repoMap[$repo]
+            $cacheKey = "$repoPath|$ref|$path"
+            if ($checked.ContainsKey($cacheKey)) {
+                if (-not $checked[$cacheKey].Ok) {
+                    $failures.Add("$($file.FullName): $($checked[$cacheKey].Message)")
+                }
+                continue
+            }
+
+            if (-not (Test-Path -LiteralPath (Join-Path $repoPath '.git'))) {
+                $msg = "missing sibling Git checkout for '$repo' while checking '$($m.Value)' (expected '$repoPath')"
+                $checked[$cacheKey] = @{ Ok = $false; Message = $msg }
+                $failures.Add("$($file.FullName): $msg")
+                continue
+            }
+
+            $gitRef = if ($ref -ceq 'main') {
+                if (-not $mainRefCache.ContainsKey($repoPath)) {
+                    & git -C $repoPath rev-parse --verify --quiet refs/remotes/origin/main *> $null
+                    $mainRefCache[$repoPath] = if ($LASTEXITCODE -eq 0) { 'origin/main' } else { 'HEAD' }
+                }
+                $mainRefCache[$repoPath]
+            } else {
+                $ref
+            }
+
+            & git -C $repoPath cat-file -e "$($gitRef):$path" 2>$null
+            if ($LASTEXITCODE -ne 0) {
+                $msg = "broken first-party GitHub blob link '$($m.Value)' ($gitRef`:$path not found in '$repoPath')"
+                $checked[$cacheKey] = @{ Ok = $false; Message = $msg }
+                $failures.Add("$($file.FullName): $msg")
+            } else {
+                $checked[$cacheKey] = @{ Ok = $true; Message = '' }
+            }
+        }
+    }
+
+    if ($failures.Count) { throw ($failures -join "`n") }
 }
 
 function Test-SharedSkillShape {
@@ -171,4 +267,4 @@ function Test-SiblingSkillPointer {
     if ($failures.Count) { throw ($failures -join "`n") }
 }
 
-Export-ModuleMember -Function Test-PointerParity, Test-WikiIntegrity, Test-SharedSkillShape, Test-SiblingSkillPointer
+Export-ModuleMember -Function Test-PointerParity, Test-WikiIntegrity, Test-FirstPartyGitHubBlobLinks, Test-SharedSkillShape, Test-SiblingSkillPointer

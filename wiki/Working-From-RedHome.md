@@ -39,7 +39,7 @@ All six native products also publish `.\validate-skills.ps1` for guidance valida
 
 ## Branches, Pull Requests, And Changelog Folds
 
-- The default branch is `main` everywhere, and it is the only long-lived development branch. A supported older line may keep one protected `maintenance/<line>` branch, named in that repository's `AGENTS.md`; fixes land on `main` first. `DxUi` keeps its API 4 line this way as `maintenance/api4`, which a ruleset protects against deletion and force-push; `RedSalamander`'s `DxUi` lock pins a commit that only that branch holds. RedSalamander's public `main` includes the source snapshot. Its retired local `master` history is preserved privately in `D:\Archive\RedSalamanders-20261117\RedSalamander-local-branches.bundle`.
+- The default branch is `main` everywhere, and it is the only long-lived development branch. A supported older line may keep one protected `maintenance/<line>` branch, named in that repository's `AGENTS.md`; fixes land on `main` first. `DxUi` keeps its API 4 line this way as `maintenance/api4`, which a ruleset protects against deletion and force-push; `RedSalamander`'s `DxUi` lock pins a commit that only that branch holds. RedSalamander's public `main` includes the source snapshot. Its retired local `master` history is preserved privately in the D14 recovery archive (`RedSalamander-local-branches.bundle`, recorded in [CleanupRunbook.md](../Specs/Plans/Done/Convergence_2026-11-17/CleanupRunbook.md)).
 - One focused branch per change. The prevailing name is `ej/<topic>-<yyyymmdd>`; `RedMonitor` requires the `ej/` prefix.
 - Each native product change adds one dated fragment under `Changes/` and never edits `CHANGELOG.md`. After the merge, `Tools/Submit-ChangelogFold.ps1` opens its own `changelog/fold-*` pull request.
 - The shared product PR checks are compiler-free. Main native qualification starts after five continuous quiet minutes. Read the admitted source and result from `ci-state`. A later documentation or changelog fold can advance main without a new native run.
@@ -51,7 +51,7 @@ All six native products also publish `.\validate-skills.ps1` for guidance valida
 - Keep one clone per repository beside `RedHome`. Give each feature its own worktree inside that clone so several agents can work in one repository at once.
 - Place worktrees below the owning repository's git-ignored `.build/` folder. The drive-root output policy forbids sibling or drive-root copies of a checkout.
 - Retire a finished worktree from Windows after checking ownership, local changes, ignored build or recovery evidence and references from other work. A merged PR alone does not establish that a worktree is finished.
-- Run `git worktree prune` and `git worktree remove` only from the Windows host. From WSL, a container, or any sandbox that mounts the repository at a different path, the `C:\` and `D:\` worktree paths are invisible and git reports every worktree as `prunable`; pruning there would unregister all of them.
+- Run `git worktree prune` and `git worktree remove` only from the Windows host. From WSL, a container, or any sandbox that mounts the repository at a different path, Windows drive-letter worktree paths (`<drive>:\...`) are invisible and git reports every worktree as `prunable`; pruning there would unregister all of them.
 
 ## How Each Harness Finds Guidance And Skills
 
@@ -78,12 +78,12 @@ pwsh -NoProfile -File .\Tools\Install-SharedSkills.ps1 -Remove -Apply  # take th
 
 If the Antigravity App omits the linked packages, add the absolute path of your main `RedHome` checkout's `.agents/skills` directory to the `entries` array in `~/.gemini/config/skills.json`. Keep any existing entries. The manifest references the same canonical files and needs no link privileges. Check the project's Customizations list in Settings and open a fresh conversation. [Antigravity discovery manifests](https://antigravity.google/docs/customization-discovery#discovery-manifests)
 
-The following manifest uses a checkout at `D:\RedHome`.
+The following manifest uses a checkout at `<path-to-RedHome>`:
 
 ```json
 {
   "entries": [
-    { "path": "D:\\RedHome\\.agents\\skills" }
+    { "path": "<path-to-RedHome>\\.agents\\skills" }
   ]
 }
 ```
@@ -115,7 +115,7 @@ The register records the owner and disposition of each difference across the pro
 
 ### Qualification and replays
 
-The ledger retains the exact tested sources, qualification results and replay owners. [Test ledger](../Specs/Plans/Done/Convergence_2026-11-17/DeferredTests.md)
+The [open obligations view](../Specs/Plans/Done/Convergence_2026-11-17/OpenObligations.md) indexes active remaining gates by owner and exact input scope, while the [test ledger](../Specs/Plans/Done/Convergence_2026-11-17/DeferredTests.md) retains the exact tested sources, qualification results and replay owners.
 
 ## Keeping RedHome Current
 

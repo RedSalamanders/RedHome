@@ -35,6 +35,12 @@ jobs:
         shell: pwsh
         run: ./validate.ps1
 
+      - name: Run RedHome tooling tests
+        shell: pwsh
+        run: |
+          ./Tools/tests/Validation.Tests.ps1
+          ./Tools/tests/Get-WorkspaceStatus.Tests.ps1
+
   siblings:
     name: Validate links into sibling repositories
     runs-on: ubuntu-latest
@@ -44,16 +50,17 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: RedHome
+          fetch-depth: 0
 
-      # The siblings are public. Each is cloned beside RedHome at its default branch, without history and
-      # without evidence folders or binary assets, which RedHome never links to.
+      # The siblings are public. Each is cloned beside RedHome without history-truncating depth limits so historical
+      # blob SHA links remain resolvable, and without checking out evidence folders or binary assets.
       - name: Checkout sibling repositories beside RedHome
         shell: bash
         run: |
           set -euo pipefail
           for repo in DxUi RedSalamander RedXe RedPrism RedTilde RedMonitor RedSalamanders/.github; do
             name="${repo##*/}"
-            git clone --quiet --depth 1 --filter=blob:none --no-checkout \
+            git clone --quiet --filter=blob:none --no-checkout \
               "https://github.com/RedSalamanders/${name}.git" "${repo}"
             git -C "${repo}" sparse-checkout set --no-cone \
               '/*' \

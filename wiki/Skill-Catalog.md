@@ -31,7 +31,7 @@ Each repository's `AGENTS.md` and `Specs/` still decide product behavior. A skil
 
 ## Shared Skills
 
-Shared skills with `references/repository-facts.md` collect product-specific paths, helpers and checks there. They end with `Repository Facts` and `Differences To Converge`, in that order. Other skills carry the references their workflow needs. The [convergence plan](../Specs/Plans/WIP/README.md) tracks the differences.
+Shared skills with `references/repository-facts.md` collect product-specific paths, helpers and checks there. They end with `Repository Facts` and `Differences To Converge`, in that order. Other skills carry the references their workflow needs. The [convergence record](../Specs/Plans/Done/Convergence_2026-11-17.md) and [divergence register](../Specs/Plans/Done/Convergence_2026-11-17/DivergenceRegister.md) track the differences, and [active plans](../Specs/Plans/WIP/README.md) route current cross-repository work.
 
 | Shared skill | Reference files |
 | --- | --- |

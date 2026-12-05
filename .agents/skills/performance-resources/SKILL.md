@@ -26,7 +26,7 @@ Read the target repository's performance contract (`Specs/Core/Core_PerformanceA
 
 ## Repository Facts
 
-Product-specific paths, scripts, and gates live in [references/repository-facts.md](references/repository-facts.md). Use [test-evidence](../test-evidence/SKILL.md#performance-evidence) to measure, archive, and report a change. RedSalamander routes its budget owners through the [Core performance and resource contract](https://github.com/RedSalamanders/RedSalamander/blob/main/Specs/Core/Core_PerformanceAndResources.md). Use its [performance validation procedures](../../../../RedSalamander/Specs/Testing/Testing_PerformanceValidation.md) for scenario execution and evidence.
+Product-specific paths, scripts, and gates live in [references/repository-facts.md](references/repository-facts.md). Use [test-evidence](../test-evidence/SKILL.md#performance-evidence) to measure, archive, and report a change. RedSalamander routes its budget owners through the [Core performance and resource contract](../../../../RedSalamander/Specs/Core/Core_PerformanceAndResources.md). Use its [performance validation procedures](../../../../RedSalamander/Specs/Testing/Testing_PerformanceValidation.md) for scenario execution and evidence.
 
 ## Differences To Converge
 
@@ -34,7 +34,7 @@ All repositories converge on one rule set. Each difference below has one common 
 
 | Topic | Today (per repository) | Common target |
 | --- | --- | --- |
-| Paired-measurement entry point | DxUi, RedTilde, RedPrism, RedMonitor and RedXe use `performance-paired.ps1`. RedXe uses it for offscreen WARP AV and keeps `measure-runtime.ps1` for physical XENEON scenarios. RedSalamander uses its self-tests, including the R0e paired diagnostic, and records evidence under `Specs/TestRuns/`. | Root `performance-paired.ps1` in every repository. RedSalamander owns the remaining entry-point adoption. |
-| Hosted paired gate | DxUi, RedTilde, RedPrism, RedMonitor and RedXe ship manual `.github/workflows/benchmark.yml` workflows. Each product owns its measurements and review. | Each repository with `performance-paired.ps1` has a manual `.github/workflows/benchmark.yml`. RedSalamander owns the remaining workflow adoption. |
+| Paired-measurement entry point | All six native repositories ship `performance-paired.ps1`. `RedXe` uses it for offscreen WARP AV and keeps `measure-runtime.ps1` for physical XENEON scenarios. `RedSalamander` pairs `FileOps_SmallFileCopyCost` via `performance-paired.ps1` and archives selftest runs under `Measurements/TestRuns/` (retaining historical `Specs/TestRuns/`). | Availability of `performance-paired.ps1` is distinct from a calibrated, validated paired receipt; each owner records source-bound paired evidence under `Measurements/`. |
+| Hosted paired gate | All six native repositories ship manual `.github/workflows/benchmark.yml` workflows. Each product owns calibration, execution, and review of its paired measurements. | Keep `.github/workflows/benchmark.yml` synchronized with `performance-paired.ps1` and record reviewed verdicts in the product contract or test ledger. |
 | Per-phase measurement | DxUi: dirty preparation separate from composition. RedTilde: source transaction, preparation/submission, and GPU completion recorded separately (`Testing_Performance.md`). Others: not stated. | One rule in the contract: record each phase separately. Name the phases per repository in its contract. |
 | Rendering gate name | RedPrism: WARP `--self-test`. RedXe: WARP smoke test and hidden production `--self-test`. DxUi, RedTilde, RedMonitor, RedSalamander: not stated. | `--self-test` on a hidden WARP host for every repository with a D3D11 renderer. RedXe aligns its wording. |

@@ -6,10 +6,10 @@ Product-specific facts only. Common rules are in [SKILL.md](../SKILL.md) and [pa
 
 | Repository | Validation contract | Run evidence | Evidence folder | Root test entry point |
 | --- | --- | --- | --- | --- |
-| RedPrism | [Specs/Testing/Testing_Validation.md](../../../../../RedPrism/Specs/Testing/Testing_Validation.md) | [Specs/Testing/Testing_RunEvidence.md](../../../../../RedPrism/Specs/Testing/Testing_RunEvidence.md); benchmarks in [Testing_Benchmarks.md](../../../../../RedPrism/Specs/Testing/Testing_Benchmarks.md) | `Measurements/` for new evidence. Historical records retain their paths. | `test.ps1` (all nine suites), `-Suites`, `-Full` |
+| RedPrism | [Specs/Testing/Testing_Validation.md](../../../../../RedPrism/Specs/Testing/Testing_Validation.md) | [Specs/Testing/Testing_RunEvidence.md](../../../../../RedPrism/Specs/Testing/Testing_RunEvidence.md); benchmarks in [Testing_Benchmarks.md](../../../../../RedPrism/Specs/Testing/Testing_Benchmarks.md) | `Measurements/` for new evidence. Historical records retain their paths. | Bare `test.ps1` runs affected scopes via `Test-Changes.ps1`; `-Full` runs all 9 registered suites; `-Suites` selects explicit suites |
 | RedTilde | [Specs/Testing/Testing_Validation.md](../../../../../RedTilde/Specs/Testing/Testing_Validation.md); performance in [Testing_Performance.md](../../../../../RedTilde/Specs/Testing/Testing_Performance.md) | [Specs/Testing/Testing_RunEvidence.md](../../../../../RedTilde/Specs/Testing/Testing_RunEvidence.md) | `Measurements/` | `test.ps1` selects affected scopes and accepts `-Suite`, `-Suites`, `-Full` and `-Interactive`. `performance-paired.ps1` runs paired performance checks. |
-| RedMonitor | [Testing_Validation.md](../../../../../RedMonitor/Specs/Testing/Testing_Validation.md) | [Testing_RunEvidence.md](../../../../../RedMonitor/Specs/Testing/Testing_RunEvidence.md) | `Measurements/` | `test.ps1` (everything), `-IncludeLiveEtw` |
-| RedSalamander | [Specs/Testing/Testing_PerformanceValidation.md](../../../../../RedSalamander/Specs/Testing/Testing_PerformanceValidation.md), [Testing_SelfTests.md](../../../../../RedSalamander/Specs/Testing/Testing_SelfTests.md) | [Testing_RunEvidence.md](https://github.com/RedSalamanders/RedSalamander/blob/17dfa92fecf09a52fcfb4627b5b8dcfcf9d3e089/Specs/Testing/Testing_RunEvidence.md), `Specs/TestRuns/README.md` | `Measurements/TestRuns/` for new evidence. Historical records retain their paths. | `test.ps1` and `Test-Changes.ps1` expose the pinned shared scopes. `Tools/Run-AllTests.ps1` owns native execution. |
+| RedMonitor | [Testing_Validation.md](../../../../../RedMonitor/Specs/Testing/Testing_Validation.md) | [Testing_RunEvidence.md](../../../../../RedMonitor/Specs/Testing/Testing_RunEvidence.md) | `Measurements/` | Bare `test.ps1` runs affected scopes via `Test-Changes.ps1`; `-Full` runs all scopes for the profile; `-IncludeLiveEtw` / `-Suites` for explicit gates |
+| RedSalamander | [Specs/Testing/Testing_PerformanceValidation.md](../../../../../RedSalamander/Specs/Testing/Testing_PerformanceValidation.md), [Testing_SelfTests.md](../../../../../RedSalamander/Specs/Testing/Testing_SelfTests.md) | [Testing_RunEvidence.md](../../../../../RedSalamander/Specs/Testing/Testing_RunEvidence.md), `Measurements/TestRuns/README.md`, `Specs/TestRuns/README.md` | `Measurements/TestRuns/` for new curated evidence. Historical `Specs/TestRuns/` records retain their paths. | `test.ps1` and `Test-Changes.ps1` expose the pinned shared scopes. `Tools/Run-AllTests.ps1` owns native execution. |
 | RedXe | The owning domain spec of the change (its `AGENTS.md`, "Before declaring a change complete") | [Specs/Testing/Testing_RunEvidence.md](../../../../../RedXe/Specs/Testing/Testing_RunEvidence.md) | `Measurements/` | `test.ps1` (affected suites), `-Full`; `measure-runtime.ps1`, `measure-av-views.ps1` |
 | DxUi | [Specs/Testing/Testing_Validation.md](../../../../../DxUi/Specs/Testing/Testing_Validation.md) | [Specs/Testing/Testing_RunEvidence.md](../../../../../DxUi/Specs/Testing/Testing_RunEvidence.md) | `Measurements/` | `test.ps1`, `-Interactive`, `-ParallelSuites`; `Test-PrePush.ps1`; `performance-paired.ps1` and the hosted `benchmark.yml` |
 
@@ -39,6 +39,8 @@ Suites:
 | `RedPrism.exe --screenshot` | Harness captures for docs and specs | `Common/WindowCapture.cpp`; never Computer Use |
 | `RedPrism.exe --bench brush` | The legacy 4K brush benchmark on the selected device (`--warp` for WARP) | Prints `BRUSH BENCH` lines; record them under `Specs/TestRuns/`, never as a gate |
 
+Registered `Tests/test-scopes.json` scopes: `Host`, `Document`, `Composition`, `Stress`, `Performance`, `Captures`, `Tooling`, `Format` (`IO` and `Runtime` are registered directly in `test.ps1` for clipboard-admitted full/explicit runs).
+
 Product rules:
 
 - Assertions are `Expect(condition, "suite.case")`. On a golden failure print the actual values (`PrintPixels`).
@@ -67,8 +69,10 @@ Choose the needed scope:
 ./Test-Changes.ps1 -Explain -Mode Full
 ```
 
+Registered `Tests/test-scopes.json` scopes: `Regression`, `LiveEtw`, `ContainedInstallation`, `Validation`, `Format`, `Tooling`.
+
 - The first two commands check tooling without a native build.
-- Default `test.ps1` builds and runs console cases; the explicit live-ETW gate adds the real transport roundtrip and treats permission denial as failure.
+- Bare `test.ps1` runs affected scopes via `Test-Changes.ps1`; `-Full` runs all scopes for the selected profile; explicit `-IncludeLiveEtw` adds the real transport roundtrip and treats permission denial as failure.
 - `-SkipBuild` requires an exact successful source/profile/artifact receipt.
 - Full/PrePush also require the other profiles and installation controls named by `Test-Changes.ps1`.
 
@@ -79,7 +83,7 @@ The former RedSalamander `perf-validation` skill supplied the [performance workf
 - **Deterministic validation**: prefer `--commands-selftest` for real UI/window paths, `--compare-selftest` for Compare/search engine paths, and `--fileops-selftest` for file-operation paths.
 - **Protected scenarios**, for example: warm Find Files progress storm; cold folder open with icon churn; FileOps pre-calc cancel; Compare Directories content-progress queue churn.
 - **Metric prefixes**: `find.ui.*`, `compare.ui.*`, `FileOps.*`, `render.*`, `icons.*`.
-- **Archive**: a new folder under `Specs/TestRuns/<MachineHash>/<Area>/...`; keep `results.json`, `trace.txt`, and `perf_metrics.jsonl` intact. Curation, size limits, and `Tools\Test-TestRunArchive.ps1` are in `Specs/TestRuns/README.md`.
+- **Archive**: put new curated runs under `Measurements/TestRuns/<Profile>/<Area>/<RunId>/`; retain historical records under `Specs/TestRuns/<MachineHash>/<Area>/...`. Keep `results.json`, `trace.txt`, and `perf_metrics.jsonl` intact. Curation, size limits, and `Tools\Test-TestRunArchive.ps1` are in `Measurements/TestRuns/README.md` and `Specs/TestRuns/README.md`.
 
 ### Operation Startrail planning scenarios
 

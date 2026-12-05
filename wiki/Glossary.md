@@ -10,7 +10,7 @@
 | **Difference To Converge** | A rule, option, or file that is not yet the same in every repository. Each shared skill lists its own in a `Differences To Converge` table; the convergence plan's register lists all of them with one common target each. |
 | **`EmbeddedHost`** | `DxUi` supplied-device UI host (`RedPrism`, `RedXe` `AVControl`) that borrows the app's `ID3D11Device` and composites into the app's render target without owning an HWND or swap chain. |
 | **Engine Notice** | Dependabot pull request that bumps one `RedSalamanders/.github` workflow caller; a signal that the engine moved, adopted only through a pin wave. |
-| **Failure Host (API 5)** | Application-owned fatal reporter registered with `DxUi` before control creation; writes local diagnostics/minidump and terminates on unexpected C++ exceptions. |
+| **Failure Host (API 5+)** | Application-owned fatal reporter registered with `DxUi` before control creation; writes local diagnostics/minidump and terminates on unexpected C++ exceptions. |
 | **16-Hex Fingerprint** | Short folder name (`.build/dependencies/DxUi/<sha256-prefix16>`) paired with a full JSON identity marker to keep Windows/vcpkg paths below 260-char limits without hash-prefix ambiguity. |
 | **Numeric Golden** | Independent mathematical or state-machine expectation + documented tolerance in `RedPrism` tests; never derived from or rebaselined to buggy output. |
 | **Repository Facts** | `references/repository-facts.md` under a shared `RedHome` skill: the product-specific paths, helpers, and gates that the common rules do not cover, each with where it is defined and why it is kept. |
