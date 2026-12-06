@@ -2,7 +2,7 @@
 
 **DONE · planned 1 December 2026 on local `1448806` · closed 5 December 2026 on `.ci-engine` `d8ace2938e23e4a325b235bb0e567d34b255af68`**
 
-RedHome owns the audit routing, shared guidance and evidence index. The engine and native products own their changes and qualification. Keep the archived convergence item and evidence identities when routing the active audit. Review the current published main, receiving plan, and owning spec before changing a status. [Cross-repository remediation](../../WIP/Convergence_2026-11-17/EcosystemAuditRemediation_2026-12-01.md) · [Convergence queue](../Convergence_2026-11-17.md#implementation-queue) · [Published #240 evidence](https://github.com/RedSalamanders/RedHome/pull/240)
+RedHome owns the audit routing, shared guidance and evidence index. The engine and native products own their changes and qualification. Keep the archived convergence item and evidence identities when routing the audit. Review the current published main, receiving plan, and owning spec before changing a status. [Cross-repository remediation](EcosystemAuditRemediation_2026-12-01.md) · [Convergence queue](../Convergence_2026-11-17.md#implementation-queue) · [Published #240 evidence](https://github.com/RedSalamanders/RedHome/pull/240)
 
 On 2 December, the shared CI pin and RedMonitor audit reached their recorded acceptance. The convergence ledger separately records RedSalamander's D25 acceptance. RH-01–RH-06 below record RedHome's closeout and test evidence. [Published pin and convergence evidence](https://github.com/RedSalamanders/RedHome/pull/244) · [D25 evidence](DeferredTests.md#d25-portable-launcher-acceptance) · [RedMonitor closeout](../../../../../RedMonitor/Specs/Plans/Done/EcosystemAuditRemediation_2026-12-01.md)
 
@@ -54,4 +54,4 @@ On 2 December, the shared CI pin and RedMonitor audit reached their recorded acc
 
 ## Closeout
 
-- [x] Resolved RH-01–RH-06, verified `validate.ps1`, `validate.ps1 -CheckSiblings`, `Tools/tests/Validation.Tests.ps1`, `Tools/tests/Get-WorkspaceStatus.Tests.ps1`, and `Tools/Get-WorkspaceStatus.ps1` (default, `-Hygiene -Harness`, and `-Live`), refreshed [EcosystemAuditRemediation_2026-12-01.md](../../WIP/Convergence_2026-11-17/EcosystemAuditRemediation_2026-12-01.md), and archived this execution record under `Specs/Plans/Done/Convergence_2026-11-17/`.
+- [x] Resolved RH-01–RH-06, verified `validate.ps1`, `validate.ps1 -CheckSiblings`, `Tools/tests/Validation.Tests.ps1`, `Tools/tests/Get-WorkspaceStatus.Tests.ps1`, and `Tools/Get-WorkspaceStatus.ps1` (default, `-Hygiene -Harness`, and `-Live`), refreshed [EcosystemAuditRemediation_2026-12-01.md](EcosystemAuditRemediation_2026-12-01.md), and archived this execution record under `Specs/Plans/Done/Convergence_2026-11-17/`.
