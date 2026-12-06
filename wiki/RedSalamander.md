@@ -15,7 +15,7 @@ Dual-pane DirectX/Direct2D/DirectWrite Windows file manager inspired by Open Sal
   - **Viewers**: `ViewerText`, `ViewerSqlite`, `ViewerSpace`, `ViewerImgRaw`, `ViewerVLC`, `ViewerPE`, `ViewerWeb` (WebView2).
 - **Companion Executables**: `RedSalamanderSearchService` (SQLite + named-pipe indexing service), `RedConfigure`, `RedLauncher`.
 - Both portable command aliases use the static-CRT launcher. It resolves the package executable and starts it with the package directory as its working directory. [WinGet contract](../../RedSalamander/Specs/Installer/WingetIntegration.md)
-- The build and test maintainer owns adoption of the compatible DxUi API 6 pin and matching consumer qualification. [Active WIP plans](../../RedSalamander/Specs/Plans/WIP/README.md)
+- The build and test maintainer owns adoption of compatible DxUi API 6 pins (`912cb21f4`, adopted in PR #512 and closed in [H5](../../RedSalamander/Specs/Plans/Done/DxUiApi6Adoption_2026-11-25.md)) and matching consumer qualification. [Active WIP plans](../../RedSalamander/Specs/Plans/WIP/README.md)
 
 ## Repository-Specific Rules & Skills
 
