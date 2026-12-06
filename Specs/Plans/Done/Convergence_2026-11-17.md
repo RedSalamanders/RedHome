@@ -12,7 +12,7 @@
 
 Start with the published main and PR head for the repository in the row. Check existing branches and worktrees for the same change. Refresh any PR or CI result before acting on it. Keep each product change in its owning repository with its Changes fragment. Group compatible steps for one native qualification on the combined source. RedHome uses its documentation validator. [Test ledger](Convergence_2026-11-17/DeferredTests.md)
 
-The [ecosystem audit remediation plan](../WIP/Convergence_2026-11-17/EcosystemAuditRemediation_2026-12-01.md) routes the findings from the 1 December review to their owners and records the completed CI and RedMonitor work.
+The [ecosystem audit remediation record](Convergence_2026-11-17/EcosystemAuditRemediation_2026-12-01.md) routes the findings from the 1 December review to their owners and records the completed CI, RedMonitor, RedHome, DxUi, and RedSalamander closeouts.
 
 | Work | Owner and next action | Evidence to advance |
 | --- | --- | --- |
