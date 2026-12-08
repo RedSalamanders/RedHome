@@ -7,14 +7,17 @@
 
 Per-monitor-v2 DPI Win32 + Direct3D 11 dashboard foundation for **XENEON EDGE** (screen-edge app-bar dock, multi-page placement grid, DirectWrite `FluentIcons.h` host chrome with zero GDI/chrome HWNDs):
 
-- **Host Core (`RedXe/`)**: `Application` owns the HWND and suspends idle-loop rendering on window visibility, minimize, DWM cloak, suspend and display power changes. `Renderer` owns the D3D11 device, flip swap chain, WARP fallback and device-loss recovery. `DashboardHost` schedules the widget grid. `PluginHost` owns process-scoped modules, providers, acquisition/network/launch/device-lane workers and the JSONL logger. `PluginManager` owns per-page COM instances and shows a placeholder for a failed widget. Other services include `SettingsStore` and `SettingsWatcher` (`yyjson`), `TrayIcon` and `CrashHandler`. [Windowing contract](../../RedXe/Specs/UI/UI_Windowing.md)
+- **Host Core (`RedXe/`)**: `Application` owns the HWND, `isolateXeneonDisplay` borderless topmost tool-window chrome, and suspends idle-loop rendering on window visibility, minimize, DWM cloak, suspend and display power changes. `Renderer` owns the D3D11 device, flip swap chain, WARP fallback and device-loss recovery. `DashboardHost` schedules the widget grid. `PluginHost` owns process-scoped modules, providers, acquisition/network/launch/device-lane workers and the JSONL logger. `PluginManager` owns per-page COM instances and shows a placeholder for a failed widget. Other services include `SettingsStore` and `SettingsWatcher` (`yyjson`), `TrayIcon` and `CrashHandler`. [Windowing contract](../../RedXe/Specs/UI/UI_Windowing.md)
 - Crash reports stay local. Healthy startup claims the pending notice once and retains the newest ten owned dump and call-stack pairs alongside legacy reports. [Crash contract](../../RedXe/Specs/Core/Core_CrashHandling.md)
 - **COM Plugin ABI (`Common/PlugInterfaces/`)**: `sizeof`/`offsetof`-pinned interfaces (`Factory.h`, `Host.h`, `Widget.h`, `Data.h`, `Service.h`, `Action.h`). GPU widgets allocate/rasterize only in `OnDeviceCreated`, `OnTargetSizeChanged`, or `IRedXePreparedGpuWidget::Prepare`; `Render` is strictly allocation-free.
 - **Bundled Plugins (`Plugins/`)**:
-  - `MatrixRain` (default low-resource D3D11 rain), `RotatingTriangle`, `GdiOrbit` (opt-in child-HWND GDI example), `5H4D3R5` (14 build-time HLSL shaders/atmosphere), `ProcessViewer`, `Launcher`, `Weather`.
+  - `MatrixRain` (default low-resource D3D11 rain), `RotatingTriangle`, `GdiOrbit` (opt-in child-HWND GDI example), `5H4D3R5` (14 build-time HLSL shaders/atmosphere).
+  - `ProcessViewer` (`15` widgets): `10` core System Data meters/tables, dynamic `1..6` column `builtin.process-monitor` (app-barrier parent/child rollup, click-to-expand, `[CPU]`/`[MEM]` header sort pills, viewport-scoped appear/exit highlights, `288 KiB` capped page-switch cache), and `4` continuous logarithmic-time trace widgets (`builtin.cpu-graph`, `builtin.memory-graph`, `builtin.cpu-power-graph`, `builtin.network-graph` with `k = 6.0 s` log time grid, colored notched darts, header legends, and separate `RX`/`TX` curves) shipping on a default `Telemetry` page after `System` (powered by `SystemData`'s `24` datasets including multi-device EMI/PDH `cpu.power`).
+  - `Launcher`: `DxUi`/GPU shortcut launcher supporting key sequences (`wait:<ms>` + `@<window>`), mouse, and plugin actions.
+  - `Weather`: GPU weather widget with host-owned network lane.
   - `AVControl`: `DxUi` retained controls + isolated audio/camera helper + virtual camera.
   - `Logicon`: Headless MX Creative Console keypad/dialpad HID++ & Raw Input service + Debug monitor tile.
-  - `Actions/Zoom`: Browser-only `zoom.action.dll` (`zoom.open`, `zoom.join`).
+  - `Actions/Zoom`: No-SDK `zoom.action.dll` (`zoom.open` / `zoom.join` web links + 11 customizable keystroke/focus meeting actions such as `zoom.mute` / `zoom.video` / `zoom.raiseHand` over host `system.window.focus` / `keys.press`).
 
 ## Repository-Specific Rules & Skills
 
