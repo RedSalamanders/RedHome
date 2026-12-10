@@ -15,8 +15,13 @@
 3. **Dual-Architecture Release Qualification & Production**:
    - Native `x64` and `ARM64` Release test builds run normal regression suites + active Release failure-detection negative controls (`queue: max`, non-cancelling).
    - **Global AND Gate**: Both architectures must pass before either `ProductionOnly` Release build/package smoke job begins.
-4. **Explicit Publication (`publish.yml` — Applications Only)**:
-   - `Prepare` -> `Release` (promotes exact qualified ZIP bytes without rebuilding) -> `Winget` (validates schema headers, installs inbox App Installer if needed, verifies real portable installation/aliases/smokeTests and clean uninstall on both architectures, then submits to `microsoft/winget-pkgs`).
+4. **Project Release (Five Applications)**:
+   - Open the shared Windows picker with `pwsh -NoProfile -STA -File ./.ci-engine/Tools/Start-ProjectRelease.ps1`
+     from the application checkout. It suggests the next minor version on main or the selected protected maintenance branch.
+   - **Release** merges the version PR through normal checks, obtains native qualification, then promotes its exact ZIPs.
+     **Release + WinGet** also checks installed aliases and cleanup on both architectures before submitting the manifest PR.
+     GitHub Actions **Preview** reports the version choices. [Project release contract](../../RedSalamanders/.github/Specs/ProjectRelease.md)
+   - The advanced `publish.yml` action supports preparation, promotion and WinGet recovery from retained main qualification.
 5. **Pin Maintenance & Testing**:
    - Update a project's pin from a clean engine checkout via `./Tools/Update-ProjectPin.ps1 -Root ../<Project> -EngineRef <SHA>`.
    - Pin updates regenerate workflow callers and refresh adopted shims from the same engine commit. Product validation exercises the pinned changelog and build-console commands through their existing entry points. [Command contract](../../RedSalamanders/.github/Specs/ProjectCommands.md) · [Adoption and evidence](../Specs/Plans/Done/Convergence_2026-11-17/DeferredTests.md#tooling-pin-wave--23-november-2026)
