@@ -7,7 +7,7 @@ description: Reconcile RedHome wiki pages against sibling repositories and captu
 
 Use this skill whenever sibling architectures, domain contract tables, `DxUi` capabilities, active WIP plans, or shared policies change, or when closing out a multi-repository investigation so lasting insights compound in `RedHome/wiki/`.
 
-## Iron Laws
+## Rules
 
 1. Keep `wiki/` flat-first with Title-Kebab filenames (`Ecosystem-Architecture.md`, `RedPrism.md`) and register every page in [wiki/Index.md](../../../wiki/Index.md); never dump dated chat logs into `wiki/`.
 2. Summarize architecture, ownership boundaries, workflows, and entrypoints; link to `../../<Project>/Specs/<Domain>/*.md` from `wiki/` instead of copying mutable C++ struct definitions or large schemas verbatim.

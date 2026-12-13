@@ -68,8 +68,8 @@ buf[(r.size < max) ? r.size : max] = L'\0';
 | Private & protected non-static members | Strict `_camelCase` (`_[a-z][A-Za-z0-9]*`) | `_scrollY` |
 | Constants | kName | `kMaxBufferSize` |
 
-- **Strict `_camelCase` rule**: Private and protected non-static class/struct data members MUST start with `_` followed strictly by a lowercase ASCII letter `[a-z]`.
-- **Member-scope only**: Leading `_` is permitted **only** on private/protected class or struct data members.
+- **`_camelCase` rule**: Private and protected non-static class/struct data members start with `_` followed by a lowercase ASCII letter `[a-z]`.
+- **Member-scope only**: A leading `_` is used only on private/protected class or struct data members.
 - **Banned forms**:
   - Trailing underscore `name_` (e.g., `handle_`)
   - Unprefixed bare private/protected fields (e.g., `scrollY`) or Hungarian/Microsoft prefixes (`m_name`)

@@ -26,7 +26,7 @@ RedSalamander keeps its portable `RedLauncher.exe` on the static CRT. Verify the
 
 ## Outputs And Dependencies
 
-- Outputs are always `.build/<Platform>/<Configuration>/`, and every intermediate and generated file stays beneath the repository's `.build/`.
+- Outputs are always `.build/<Platform>/<Configuration>/`, intermediates are under `.build/Intermediate/`, and every generated file stays beneath the repository's `.build/`.
 - The pinned vcpkg checkout and all package state stay beneath `.build/`. Never substitute a developer-global install, and never use `vcpkg integrate install`; the repository supplies its manifest and toolchain integration explicitly. The tool commit is pinned (`vcpkg-tool.json`); keep the pin files intentional and reviewed.
 - vcpkg builds with the Visual Studio installation and default MSVC toolset that the build's MSBuild uses, never the newest toolset it finds, through pinned triplets under the output root. Never hard-code an installation or toolset, or set `VCPKG_OVERLAY_TRIPLETS`, to get around a restore.
 - Consume `DxUi` and `RedMonitor` only through their pins: never compile a sibling checkout, borrow its outputs, add an unpinned sibling checkout to the build, or repair a pin mismatch by resetting it. A build may report that a producer's `main` is newer than the lock; it never changes the pin.
@@ -63,6 +63,5 @@ The command table, parameters, outputs, packaging, and product build rules of ev
 | Packaging (register E-06) | All five applications publish `package.ps1` with `.build/packages` as the canonical location. RedSalamander and RedTilde retain legacy package discovery. | Record RedSalamander's native clean-package and installed-alias evidence. |
 | Restore entry points (registers E-07, E-09, E-12) | All six repositories publish `restore.ps1` and default `vcpkg-install.ps1` to x64. RedSalamander retains `Tools/Restore-DxUi.ps1` for its pinned consumer restore. | Verify RedSalamander's clean x64 and ARM64 restores and bring the DxUi consumer tooling forward through its API 6 plan. |
 | Test entry point (register E-03) | All six repositories publish root `test.ps1`. RedSalamander routes it through its canonical product runner. | Use root `test.ps1` for the supported scope and profile. |
-| Intermediate directory (register C-04) | All six native repositories use `.build\Intermediate\...` (`C-04` Done). | `.build\Intermediate\...` |
 | Where profile values are set (register C-11) | Common settings live in root props across all six (`C-11` Done); verified static-CRT exceptions are `RedSalamander`'s `RedLauncher.exe` (D25) and `RedXe`'s `RedXeLauncher`, `AVControlCamera`, and `AVControlCameraSetup`. | Central props with documented static-CRT bootstrap/helper exceptions (`RedLauncher.exe` D25; `RedXe` helpers). |
 | vcpkg restore model (register C-14) | All six native repositories use scripted project restore with the shared tool pin and baseline (`C-14` Done). Product contracts own their triplets. RedTilde uses static-md and sanitizer triplets. RedMonitor packages `yyjson.dll`. | Read each repository's `vcpkg.json`, `vcpkg-tool.json`, and build contract for current pins and triplets. |

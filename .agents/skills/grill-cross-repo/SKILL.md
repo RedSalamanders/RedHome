@@ -7,7 +7,7 @@ description: Stress-test a proposed cross-repository feature, shared DxUi contro
 
 Adapted from Matt Pocock's `grill-with-docs` and `grill-me` skills for the RedSalamanders ecosystem. Use this skill before writing specs or code whenever a request spans multiple projects (for example adding a control to `DxUi` for `RedPrism`/`RedTilde`, aligning build/CI scripts, or sharing diagnostics).
 
-## Iron Laws
+## Rules
 
 1. Ground every question in actual repository contracts—read [wiki/Glossary.md](../../../wiki/Glossary.md), [wiki/Ecosystem-Architecture.md](../../../wiki/Ecosystem-Architecture.md), and the owning `../<Project>/Specs/<Domain>/*.md` files before questioning the user.
 2. Never assume a control belongs in `DxUi` if it carries application-specific settings, AV devices, file-manager actions, or document models (those stay in consumer adapters per `../DxUi/AGENTS.md`).
