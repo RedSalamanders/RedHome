@@ -5,7 +5,7 @@ description: Store, validate, save, and live-reload application settings across 
 
 # Application Settings
 
-Read the target repository's settings contract and schema first; [references/repository-facts.md](references/repository-facts.md) names them, with the store, the watcher, and the file names. This skill applies in every application; the repository's `AGENTS.md` and `Specs/` win on any conflict. Parse and build the document with [yyjson](../yyjson/SKILL.md) under [wil-raii](../wil-raii/SKILL.md) ownership, and save it as [file-io-safety](../file-io-safety/SKILL.md) says. The reload, validation, and unknown-member rules below are the convergence plan's decision D19 (register H-15); the `Differences To Converge` table says which store does not follow them yet.
+Read the target repository's settings contract and schema first; [references/repository-facts.md](references/repository-facts.md) names them, with the store, the watcher, and the file names. This skill applies in every application; the repository's `AGENTS.md` and `Specs/` win on any conflict. Parse and build the document with [yyjson](../yyjson/SKILL.md) under [wil-raii](../wil-raii/SKILL.md) ownership, and save it as [file-io-safety](../file-io-safety/SKILL.md) says. The `Differences To Converge` table says which store does not follow the reload, validation, and unknown-member rules below yet.
 
 ## The Contract Owns The Fields
 

@@ -7,12 +7,12 @@ description: Inspect sibling checkout health and coordinate DxUi, RedMonitor, an
 
 Use this skill at session start to check sibling checkout health, diagnose `.ci-engine` or `DxUi.lock.json` mismatches, or plan and execute dependency pin waves across RedSalamanders repositories.
 
-## Iron Laws
+## Rules
 
 1. Diagnostics are strictly read-only: never run `git reset`, `git checkout`, `git clean`, `restore-dxui.ps1`, or `Update-ProjectPin.ps1` until the user authorizes modifying a target checkout.
 2. Producer qualification precedes consumer adoption: never bump a consumer's `DxUi.lock.json` or `.ci/project.json` to an unqualified or dirty producer commit, and never mutate a developer's sibling producer checkout (`../DxUi` or `../RedSalamanders/.github`) during consumer restores.
 3. A C++ layout change even within the same DxUi `apiRevision` requires a full consumer rebuild (`build.ps1 -Rebuild`) across configurations. D20 reserves the common cross-revision move for API 6. For that migration, read the producer upgrade notes and changes, adopt the required failure-host contract, update `Dependencies/DxUi.lock.json` and qualify the consumer. Compatible updates on the existing revision follow its normal pin policy. [Dependency matrix](../../../wiki/Dependency-And-CI-Matrix.md)
-4. A Dependabot pull request that bumps one `RedSalamanders/.github` workflow caller is a notice that the engine moved, not a pin update: merging it changes a workflow `@SHA` without `.ci/project.json`. `DxUi` repaired exactly that drift in its #262 (2026-11-17). Adopt the engine with `Update-ProjectPin.ps1` and close the notice.
+4. A Dependabot pull request that bumps one `RedSalamanders/.github` workflow caller is a notice that the engine moved, not a pin update: merging it changes a workflow `@SHA` without `.ci/project.json`. Adopt the engine with `Update-ProjectPin.ps1` and close the notice.
 
 ## Workflow
 
