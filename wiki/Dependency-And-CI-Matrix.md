@@ -8,15 +8,15 @@ This page records which file owns each pin and which API revision each repositor
 | --- | --- | --- | --- | --- |
 | RedHome | `documentation` | `.ci/project.json` `engine.ref` for the guidance validator | — | — |
 | [../DxUi](DxUi.md) | `sdk` | `.ci/project.json` `engine.ref` | Producer; API revision declared in `capabilities.json` (`6`) | None |
-| [../RedSalamander](RedSalamander.md) | `application` | `.ci/project.json` `engine.ref` | `Dependencies/DxUi.lock.json`, API `4` | `Dependencies/RedMonitor.lock.json`, API `1` |
-| [../RedXe](RedXe.md) | `application` | `.ci/project.json` `engine.ref` | `Dependencies/DxUi.lock.json`, API `4` | `Dependencies/RedMonitor.lock.json`, API `1` |
-| [../RedPrism](RedPrism.md) | `application` | `.ci/project.json` `engine.ref` | `Dependencies/DxUi.lock.json`, API `4` | `Dependencies/RedMonitor.lock.json`, API `1` |
+| [../RedSalamander](RedSalamander.md) | `application` | `.ci/project.json` `engine.ref` | `Dependencies/DxUi.lock.json`, API `6` | `Dependencies/RedMonitor.lock.json`, API `1` |
+| [../RedXe](RedXe.md) | `application` | `.ci/project.json` `engine.ref` | `Dependencies/DxUi.lock.json`, API `6` | `Dependencies/RedMonitor.lock.json`, API `1` |
+| [../RedPrism](RedPrism.md) | `application` | `.ci/project.json` `engine.ref` | `Dependencies/DxUi.lock.json`, API `6` | `Dependencies/RedMonitor.lock.json`, API `1` |
 | [../RedTilde](RedTilde.md) | `application` | `.ci/project.json` `engine.ref` | `Dependencies/DxUi.lock.json`, API `6` | `Dependencies/RedMonitor.lock.json`, API `1` |
-| [../RedMonitor](RedMonitor.md) | `application` | `.ci/project.json` `engine.ref` | `Dependencies/DxUi.lock.json`, API `4` | Producer; API `1` |
+| [../RedMonitor](RedMonitor.md) | `application` | `.ci/project.json` `engine.ref` | `Dependencies/DxUi.lock.json`, API `6` | Producer; API `1` |
 
 For a native product, compare each `RedSalamanders/.github` reusable-workflow caller with `engine.ref`. Actions owned by other projects have their own pins. RedHome checks out its documentation validator at its manifest pin. Verify each local `.ci-engine` is a clean, detached checkout at the manifest SHA. The workspace report describes local clones, which may lag published main.
 
-Convergence decision D20 routes cross-revision adoption through each consumer's API 6 plan. Compatible pin updates within the existing revision may proceed under the consumer's normal rebuild and qualification rules. DxUi maintains `maintenance/api4` for API 4 consumers. Each consumer lock determines which installer it restores. [DxUi branch policy](../../DxUi/AGENTS.md) · [Active plan](../Specs/Plans/WIP/README.md)
+The table reflects the coordinated workspace changes. Check published locks before release. The [adoption record](../Specs/Plans/WIP/DxUiAdoption_2026-12-15.md) separates the producer baseline from pending application results. Convergence decision D20 routes cross-revision adoption through each consumer's API 6 plan. Compatible pin updates within the existing revision may proceed under the consumer's normal rebuild and qualification rules. DxUi maintains `maintenance/api4` for API 4 consumers. Each consumer lock determines which installer it restores. [DxUi branch policy](../../DxUi/AGENTS.md) · [Active plan](../Specs/Plans/WIP/README.md)
 
 ## Why `DxUi` and `.ci-engine` Sync Differently
 
