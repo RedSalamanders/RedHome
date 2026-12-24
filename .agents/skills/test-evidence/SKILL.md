@@ -61,6 +61,13 @@ Performance validation is part of the change, never a follow-up task. Use this w
 
 A performance-sensitive change is done when correctness coverage exists, a performance measurement exists, an archived run exists or the block is explicitly documented, and any finished plan is closed out. An unpaired benchmark is diagnostic only and is never a gate. Good metrics and the patterns expected for queue, UI, list, rendering, and storage work: [references/patterns.md](references/patterns.md#performance-metrics).
 
+## Production Release Isolation (`ENABLE_TESTS`)
+
+- Gate all self-tests, test probes, harnesses, synthetic capture/fixture scenarios, mock/fake stores, fault-injection hooks, diagnostic test counters, and test-only `friend` declarations behind `ENABLE_TESTS`.
+- Run Release-level behavioral and paired performance suites on a **test-enabled Release build** (`Release` + `ENABLE_TESTS`), never by shipping test code in Production Release packages.
+- Refuse gated test/probe CLI flags in Production Release (`!ENABLE_TESTS`) before opening windows or touching profile/data directories.
+- Keep an entry point outside `ENABLE_TESTS` in Production Release only when explicitly documented and justified in the owning build/validation spec **and** proven to have zero steady-state memory and CPU impact (for example, `--redmonitor-probe`, a minimal clean-extraction smoke, or an uninstrumented production measurement hook where `ENABLE_TESTS` would distort CPU/memory readings) ([Shared-Engineering-Policies.md](../../../wiki/Shared-Engineering-Policies.md#8-production-release-vs-enable_tests-separation-zero-overhead-exceptions-only)).
+
 ## Detailed Patterns
 
 Shared-process isolation rules, metric and instrumentation patterns, and the gate checklist: [references/patterns.md](references/patterns.md).
@@ -78,3 +85,4 @@ Validation contracts, suites, entry points, harness switches, failure-report hel
 | Keyboard state under hidden self-tests (register H-23) | RedPrism and RedTilde use `KeyboardState.h`. DxUi's host tracks delivered keys and its wheel route uses delivered modifier flags. RedXe's reviewed native reads serve interactive widget input. RedSalamander tracks its hidden paths in H-23. | Use application-owned modifier state on every path a hidden fixture drives. |
 | Performance entry point (register E-10) | All six publish `performance-paired.ps1` and a hosted benchmark workflow. | Use the owning product's calibrated scenarios and record open reviews in that product's active WIP plan or validation contract. |
 | Full run versus scoped testing (register A-18) | Use each repository's affected default, PrePush route and explicit qualification scopes from its published guidance. | Keep product guidance aligned with the actual root commands and required qualification. |
+| Production Release vs. `ENABLE_TESTS` isolation | `RedTilde` separates `-EnableTests` and `-ProductionOnly` (remaining harness/performance cleanup tracked in its WIP plan); `RedSalamander`, `RedXe`, `RedPrism`, `RedMonitor`, and `DxUi` need cross-repo audit and gating under `EnableTestsProductionSeparation_2026-12-24.md`. | Compile all non-exempt test code, probes, harnesses, fixtures, and test friends behind `ENABLE_TESTS`; ship Production Release clean with only explicitly documented zero-overhead exceptions. |
