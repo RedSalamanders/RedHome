@@ -132,12 +132,9 @@ Consumer repositories pin `DxUi` via `DxUi.lock.json`, so Wave 1 lands on `DxUi`
   - **Fix**: Clear `desired.collate.reset()` in `ApplyJobOptions` when `desired.copies <= 1u && !selection.collate`, and skip asserting `applied.collate == requested.collate` in `MergeDeviceMode` when `requested.copies <= 1u`.
   - **Test**: Add a `DEVMODEW` transition test (2-copy collated -> `copies = 1, collate = std::nullopt`) in `Tests/Application.Tests.Printing.cpp`.
 
-- [ ] **Medium RT-M4 — DECISION: should a single-file `PasteItem` Copy enforce `MaximumCopyBytes` (64 MiB)?** (`2fcb16b`, `04966fc`)
+- [x] **Medium RT-M4 — DECIDED, no code change: a single-file `PasteItem` Copy does not enforce `MaximumCopyBytes` (64 MiB)** (`2fcb16b`, `04966fc`)
   - **Location**: `Common/FileOps.cpp:222-359`, `:1396-1402`
-  - **Today**: directory copies and cross-volume single-file moves enforce the limit; a single-file Copy (`CopyFileByHandles`) does not.
-  - **To decide first (product owner)**: enforcing it makes RedTilde refuse single-file copies over 64 MiB that work today. Do not implement either option before the answer. If the limit is not wanted for a single file, record that in the owning file-safety spec and close this item without a code change.
-  - **Fix, if the limit is wanted**: Pass a `remainingCopyBytes` budget into `CopyFileByHandles`, reject `FileStandardInfo.EndOfFile > remainingCopyBytes` upfront, and enforce cumulative bytes copied inside the `ReadFile`/`WriteFile` loop (returning `HRESULT_FROM_WIN32(ERROR_FILE_TOO_LARGE)`).
-  - **Test**: Add a `> 64 MiB` sparse single-file Copy test, asserting the decided behavior, in `Tests/Application.Tests.MultiFolderFiles.cpp`.
+  - **Decision (product owner, 2026-12-26)**: single-file copies over 64 MiB stay allowed. The current behavior is intended: directory copies and cross-volume single-file moves enforce the limit, and a single-file Copy does not. Do not add the limit to `CopyFileByHandles`.
 
 - [ ] **Medium RT-M5 — `RecoveryService::State::Worker` creates/deletes `.lease` files before pinning `self->root` against reparse points** (`2fcb16b`)
   - **Location**: `Common/Recovery.cpp:96-101`, `:690-696`, `:858-863`
