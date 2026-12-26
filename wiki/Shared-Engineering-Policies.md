@@ -51,4 +51,8 @@ For the convergence initiative, D21 permits recording deferred tests after the a
 - **Narrow documented exceptions only**: Any test, smoke, or diagnostic entry point kept outside `ENABLE_TESTS` in Production Release (such as a sibling-contract probe like `--redmonitor-probe`, a minimal clean-extraction smoke, or a production-binary measurement hook where `ENABLE_TESTS` instrumentation would distort CPU/memory measurements) MUST be explicitly listed and justified in the owning repository's build/validation spec AND MUST have **zero steady-state memory and CPU impact** during ordinary production execution (no always-on test allocations, counters, or hot-path branches).
 - **Cross-repository tracking**: [EnableTestsProductionSeparation_2026-12-24.md](../Specs/Plans/WIP/EnableTestsProductionSeparation_2026-12-24.md).
 
+## 9. Date-First Naming for Newly Created Specs and Plans
+- **Mandatory naming format**: All newly created specification and plan files across `RedHome` and sibling repositories (`Specs/<Domain>/...`, `Specs/Plans/WIP/...`) MUST use the date-first format `YYYY-MM-DD_<Topic>.md` (for example, `Specs/Plans/WIP/2026-12-26_AdversarialReviewRemediation.md`).
+- **Existing files preserved**: Keep pre-existing filenames as they are unless renaming them in an explicit, dedicated migration that updates every link and index entry.
+
 Return to [Index.md](Index.md).
