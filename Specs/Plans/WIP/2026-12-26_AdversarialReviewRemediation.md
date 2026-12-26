@@ -19,24 +19,32 @@ Per the [date-first naming policy](../../../wiki/Shared-Engineering-Policies.md#
 
 > **Evidence boundary**: Strictly read-only static inspection; no builds, tests, or packaging scripts were executed during the audit. Every High and key Medium finding was verified against the exact source bytes at the cited ref.
 
-> **Branch & worktree hygiene**: Create each remediation branch in a dedicated `.build/` worktree anchored on the specified base ref so in-flight work is preserved: `RedXe` local `main` lags `origin/main` by `#244`; `RedPrism` has 7 dirty files on `ej/follow-windows-animation-20261225` over `788a9b4f`; `RedTilde` is ahead of `origin/main` on `ej/recent-regression-fixes-20261225`; `DxUi` local `HEAD` is an older branch while `origin/main` is `e19e8a4d9` and `ej/dxui-motion-polish-20261226` is at `c6314323d`.
+> **Branch & worktree hygiene**: Create each remediation branch in a dedicated `.build/` worktree anchored on the specified base ref so in-flight work is preserved: `RedPrism` has 7 dirty files on `ej/follow-windows-animation-20261225` over `788a9b4f`; `RedTilde` is ahead of `origin/main` on `ej/recent-regression-fixes-20261225`; `DxUi` local `HEAD` is an older branch while `origin/main` is `e19e8a4d9` and `ej/dxui-motion-polish-20261226` is at `c6314323d`.
+
+**Changed since the audit** (checked 2026-12-26):
+
+- `RedXe` slice 4 is merged: `origin/main` is `475907e` (PR #245), with the same content as the audited `3d80db4`.
+- `RedSalamander` `origin/main` is `bcd8b0f8d` (PR #571), which changes documentation only.
+- `RedTilde` `592a820` is a local commit: no remote branch contains it.
 
 ## Finding Counts
 
 | Severity | Count | Repositories |
 | --- | --- | --- |
-| High | 13 | `RedSalamander` (2), `RedTilde` (1), `RedMonitor` (1), `RedPrism` (1), `DxUi` (8) |
-| Medium | 24 | `RedSalamander` (3), `RedTilde` (5), `RedXe` (4), `RedPrism` (2), `RedMonitor` (2), `DxUi` (8) |
-| Low | 10 | `RedSalamander` (2), `RedTilde` (2), `RedXe` (2), `RedPrism` (1), `RedMonitor` (1), `DxUi` (2) |
+| High | 8 | `RedSalamander` (2), `RedPrism` (1), `DxUi` (5) |
+| Medium | 28 | `RedSalamander` (3), `RedTilde` (6), `RedXe` (4), `RedPrism` (2), `RedMonitor` (3), `DxUi` (10) |
+| Low | 11 | `RedSalamander` (2), `RedTilde` (2), `RedXe` (2), `RedPrism` (1), `RedMonitor` (1), `DxUi` (3) |
 
 *(47 individually tracked findings: High #1–#13, Medium RS-M1..3 / RT-M1..5 / RX-M1..4 / RP-M1 / RPD-M2 / RM-M1..2 / DX-M1..8, and Low #1–#10.)*
+
+Identifiers keep their original names so that references stay valid. The counts above use the current severity. A second reading of the code on 2026-12-26 changed six severities: High #3, #4, #6, #7 and #8 are now Medium, and DX-M2 is now Low. Each item gives the reason.
 
 ## Cross-Repository Execution Order
 
 | Wave | Priority | Focus | Repositories | Can Parallelize? |
 | --- | --- | --- | --- | --- |
-| **Wave 0** | **P0 — Immediate** | Data loss, security metadata stripping, S3 unsafe rollback, persistent dictionary wedge | `RedSalamander`, `RedTilde` | Yes (independent) |
-| **Wave 1** | **P0/P1 — Memory Safety** | Deterministic `ControlHost` / control UAFs, dangling `_host`, OOB `_selectedIndex` in `DxUi` PR #418 | `DxUi` (producer) | Independent of app waves |
+| **Wave 0** | **P0 — Immediate** | Data loss, security metadata stripping, S3 unsafe rollback (High #1 and #2 first); then the Medium and Low items of both repositories | `RedSalamander`, `RedTilde` | Yes (independent) |
+| **Wave 1** | **P1 — Memory Safety** | Control lifetimes across re-entrant callbacks and OOB `_selectedIndex` (High #9–#13) in `DxUi` PR #418; then hardening for a host destroyed in its own callback (High #6–#8, now Medium) | `DxUi` (producer) | Independent of app waves |
 | **Wave 2** | **P1 — Build/Release Integrity** | `ENABLE_TESTS` ODR UB, hidden `MessageBoxW` hang, false-green `LOCALAPPDATA` checks, leaked Production test helpers | `RedMonitor`, `RedPrism`, `RedXe` | Yes (all 3 in parallel) |
 | **Wave 3** | **P2/P3 — Closeout** | `RedHome` tracker updates, shared `LOCALAPPDATA` testing note, `DxUi` pin follow-up | `RedHome` | After Waves 0–2 |
 
@@ -48,7 +56,7 @@ Consumer repositories pin `DxUi` via `DxUi.lock.json`, so Wave 1 lands on `DxUi`
 
 ### Wave 0A — `RedSalamander`
 
-- **Base ref**: `origin/main` `5b06f5607`
+- **Base ref**: `origin/main` `bcd8b0f8d` (documentation-only change after the audited `5b06f5607`; the line numbers below are the same in both)
 - **Suggested branch**: `ej/i71-review-fixes-20261226`
 - **Changes fragment**: `Changes/2026-12-26-fileops-s3-drive-remediation.md`
 
@@ -86,7 +94,7 @@ Consumer repositories pin `DxUi` via `DxUi.lock.json`, so Wave 1 lands on `DxUi`
   - **Location**: `RedSalamander/FolderWindow.FileOperations.State.cpp:21258-21262`
   - **Fix**: Select `unavailableRoute != nullptr ? IDS_FILEOPS_NOTE_DISCARD_SOURCE_NO_RECYCLE_BIN : IDS_FILEOPS_NOTE_DISCARD_SOURCE_RECYCLE_REFUSED` (matching the sibling fix at `:21177`).
 
-- [ ] **Low #2 — `ViewerSqlite::CreateTempSnapshot` can return `S_OK` on `GetTempPathW` length overflow** (`83362b62b`)
+- [ ] **Low #2 — `CreateCrashCleanedTempSnapshot` can return `S_OK` on `GetTempPathW` length overflow** (`83362b62b`)
   - **Location**: `Plugins/ViewerSqlite/ViewerSqlite.Engine.cpp:713-718`
   - **Fix**: Return `requiredChars == 0u ? HRESULT_FROM_WIN32(GetLastError()) : HRESULT_FROM_WIN32(ERROR_FILENAME_EXCED_RANGE)`.
 
@@ -96,14 +104,16 @@ Consumer repositories pin `DxUi` via `DxUi.lock.json`, so Wave 1 lands on `DxUi`
 
 ### Wave 0B — `RedTilde`
 
-- **Base ref**: `ej/recent-regression-fixes-20261225` `592a820` (rebased/merged after `origin/main` `12017e8`; avoids merge conflicts in `CustomDictionary.cpp`, `FileOps.cpp`, and `Application.Printing.cpp`)
+- **Base ref**: `ej/recent-regression-fixes-20261225` `592a820` (local only: push or merge it before starting from another checkout; rebased/merged after `origin/main` `12017e8`; avoids merge conflicts in `CustomDictionary.cpp`, `FileOps.cpp`, and `Application.Printing.cpp`)
 - **Suggested branch**: `ej/review-remediation-20261226`
 
-- [ ] **High #3 — `CustomDictionary::PersistLocked` refuses to merge on `ERROR_REVISION_MISMATCH` whenever `!_stamp.exists`, permanently wedging persistence** (`origin/main` `2fcb16b` & `b5d0ed8`, High confidence)
-  - **Locations**: `Common/CustomDictionary.cpp:572-590`, `Common/Storage.cpp:780-789`
-  - **Root cause & impact**: (1) If two instances load when `custom-dictionary.txt` does not exist (`_stamp.exists == false`), instance 1 creates the file, instance 2 hits `ERROR_REVISION_MISMATCH`, and line 573 bails out because `!_stamp.exists` — permanently keeping `_stamp.exists == false`. (2) On the deleted-file retry path (`b5d0ed8`, lines 583–588), `_stamp = {};` is mutated *before* the retry write succeeds, so a concurrent recreate or transient write error wedges persistence for the rest of the session.
-  - **Fix**: Remove `|| ! _stamp.exists` from line 573. Use a local empty `FileStamp missing{};` for the deleted-file retry instead of clobbering `_stamp` before confirming `SUCCEEDED`.
-  - **Test**: Add multi-instance first-run merge and delete-then-concurrent-recreate merge tests in `Tests/Application.Tests.Spelling.cpp`.
+- [ ] **Medium (tracked as High #3) — `CustomDictionary::PersistLocked` never saves again in a session once `_stamp.exists` is false and the file exists** (`origin/main` `2fcb16b` & `b5d0ed8`, High confidence)
+  - **Locations**: `Common/CustomDictionary.cpp:572-590`, `Common/Storage.cpp:780-789`, `Tests/Application.Tests.Spelling.cpp:886-898`
+  - **Root cause & impact**: (1) If two instances load while `custom-dictionary.txt` does not exist and the first creates it, the second gets `ERROR_REVISION_MISMATCH` at every save, because line 573 returns when `!_stamp.exists`. (2) On the deleted-file retry path (`b5d0ed8`, lines 583–588), `_stamp = {};` is set *before* the retry succeeds, so a concurrent recreate or a transient write error leaves the session in the same state. Added words stay in memory for the session and are lost when it ends.
+  - **Severity**: Medium, not High. The file on disk is never damaged and the failed save is returned to the caller.
+  - **Behavior change**: the refusal in (1) is deliberate today. `AQ-PROOF-01c` records it ("preserving concurrent-create refusal when `!_stamp.exists`") and `Editor.SpellingCustomDictionaryCodecsAndSafety` requires it. This fix replaces that rule with: *a dictionary created by another writer is merged, never overwritten*. State the new rule in `Specs/Editor/Editor_Markdown.md` (portable custom dictionaries) in the same change.
+  - **Fix**: Remove `|| ! _stamp.exists` from line 573, so the existing reload-merge-retry path runs. For the deleted-file retry, pass a local empty `FileStamp` to the write and assign `_stamp` only after `SUCCEEDED`.
+  - **Test**: Change the `concurrent-create.dic` case: `AddWord` succeeds on disk, and the file holds both `External` and `LocalRaceWord`. Keep its guarantee that the external content survives. Add multi-instance first-run merge and delete-then-concurrent-recreate merge tests in `Tests/Application.Tests.Spelling.cpp`.
 
 - [ ] **Medium RT-M1 — `RenameItem`, directory `PasteItem`, and `DeleteDirectoryBounded` omit `ExtendedWin32Path`, breaking `>= MAX_PATH` operations** (`008fb80`, `04966fc`)
   - **Location**: `Common/FileOps.cpp:450`, `:471`, `:540`, `:615`, `:620`, `:714`, `:816`, `:1106`, `:1138`, `:1188`, `:1358`
@@ -122,10 +132,12 @@ Consumer repositories pin `DxUi` via `DxUi.lock.json`, so Wave 1 lands on `DxUi`
   - **Fix**: Clear `desired.collate.reset()` in `ApplyJobOptions` when `desired.copies <= 1u && !selection.collate`, and skip asserting `applied.collate == requested.collate` in `MergeDeviceMode` when `requested.copies <= 1u`.
   - **Test**: Add a `DEVMODEW` transition test (2-copy collated -> `copies = 1, collate = std::nullopt`) in `Tests/Application.Tests.Printing.cpp`.
 
-- [ ] **Medium RT-M4 — Single-file `PasteItem` Copy & `CopyFileByHandles` do not enforce `MaximumCopyBytes` (64 MiB)** (`2fcb16b`, `04966fc`)
+- [ ] **Medium RT-M4 — DECISION: should a single-file `PasteItem` Copy enforce `MaximumCopyBytes` (64 MiB)?** (`2fcb16b`, `04966fc`)
   - **Location**: `Common/FileOps.cpp:222-359`, `:1396-1402`
-  - **Fix**: Pass a `remainingCopyBytes` budget into `CopyFileByHandles`, reject `FileStandardInfo.EndOfFile > remainingCopyBytes` upfront, and enforce cumulative bytes copied inside the `ReadFile`/`WriteFile` loop (returning `HRESULT_FROM_WIN32(ERROR_FILE_TOO_LARGE)`).
-  - **Test**: Add a `> 64 MiB` sparse single-file Copy test in `Tests/Application.Tests.MultiFolderFiles.cpp`.
+  - **Today**: directory copies and cross-volume single-file moves enforce the limit; a single-file Copy (`CopyFileByHandles`) does not.
+  - **To decide first (product owner)**: enforcing it makes RedTilde refuse single-file copies over 64 MiB that work today. Do not implement either option before the answer. If the limit is not wanted for a single file, record that in the owning file-safety spec and close this item without a code change.
+  - **Fix, if the limit is wanted**: Pass a `remainingCopyBytes` budget into `CopyFileByHandles`, reject `FileStandardInfo.EndOfFile > remainingCopyBytes` upfront, and enforce cumulative bytes copied inside the `ReadFile`/`WriteFile` loop (returning `HRESULT_FROM_WIN32(ERROR_FILE_TOO_LARGE)`).
+  - **Test**: Add a `> 64 MiB` sparse single-file Copy test, asserting the decided behavior, in `Tests/Application.Tests.MultiFolderFiles.cpp`.
 
 - [ ] **Medium RT-M5 — `RecoveryService::State::Worker` creates/deletes `.lease` files before pinning `self->root` against reparse points** (`2fcb16b`)
   - **Location**: `Common/Recovery.cpp:96-101`, `:690-696`, `:858-863`
@@ -136,66 +148,78 @@ Consumer repositories pin `DxUi` via `DxUi.lock.json`, so Wave 1 lands on `DxUi`
   - **Location**: `Common/DocumentInfo.cpp:100-120`
   - **Fix**: Match the first line body (after optional `\ufeff`) against `L"---"` (closed by `L"---"` or `L"..."`) and `L"+++"` (closed by `L"+++"`) across `\r\n`, `\n`, and `\r`. Add Outline regression cases.
 
-- [ ] **Low #4 — `--scenario` parsed outside `#if defined(ENABLE_TESTS)` in `RedTilde/Main.cpp`** (`2fcb16b`)
-  - **Location**: `RedTilde/Main.cpp:272-273`
-  - **Fix**: Gate test-only capture scenarios under `#if defined(ENABLE_TESTS)` so Production Release exits cleanly with CLI code `2` instead of throwing into `FailUnexpected()` and writing a minidump.
+- [ ] **Low #4 — Production Release accepts test-only `--scenario` names** (`2fcb16b`)
+  - **Locations**: `RedTilde/Main.cpp:272-273`, `RedTilde/Application.CaptureScenarios.cpp`, `package.ps1:170`, `:175`
+  - **Constraint**: do NOT gate the `--scenario` switch itself. `package.ps1` runs the production executable with `--capture <png> --scenario compose-light`, a documented exception, and `--capture` requires a scenario name.
+  - **Fix**: In Production Release, accept only the scenario names the package smoke needs (`compose-light` today). Refuse every other name with CLI code `2` before profile paths or the crash handler are set up, instead of throwing into `FailUnexpected()` and writing a minidump. Gate the code of the refused scenarios behind `#if defined(ENABLE_TESTS)`. First check which build the capture commands in `docs/README.md` and `docs/screenshots/README.md` need, and update them.
+  - **Test**: In `package.ps1`, keep both `compose-light` smokes passing and add a refusal check for one test-only name (exit `2`, no data directory).
 
 - **Validation**: `.\format.ps1 -Check`, `.\validate.ps1`, `.\Test-Changes.ps1 -Mode PrePush`, and `.\package.ps1` clean-extraction smoke.
 
 ---
 
-## Wave 1 (P0/P1): `DxUi` Memory Safety & Re-Entrancy Hardening
+## Wave 1 (P1): `DxUi` Memory Safety & Re-Entrancy Hardening
 
 ### Wave 1A — `DxUi` (Producer)
 
 - **Base ref**: `origin/main` `e19e8a4d9` (land core/control fixes here first; then rebase `ej/dxui-motion-polish-20261226` `c6314323d` on top for Low #9)
 - **Suggested branch**: `ej/dxui-reentrancy-and-hardening-20261226`
+- **Line numbers**: they refer to `e19e8a4d9`, except Low #9, which exists only on the motion polish branch. `47502320b` on that branch rewrites much of `DxUi.Grid.cpp` and `DxUi.Tree.cpp`: agree the order of High #11–#13 and DX-M7 with its owner first.
+- **Coordinated DxUi plan**: [Older faults follow-up](https://github.com/RedSalamanders/DxUi/blob/main/Specs/Plans/WIP/OlderFaultsFollowUp_2026-12-23.md) already logs related faults (`F2`, `F8`, `F9`, `F20`, `F21`, `F22`). Where an item below names one, correct them together and update both plans.
 
-#### Priority 1 — High Severity UAFs, Dangling `_host`, and OOB State
+#### Priority 1 — High Severity Control UAFs and OOB State
 
-- [ ] **High #6 — Use-after-free of `ControlHost` in `ControlHost::RenderInitialFrameForShow()`** (`e19e8a4d9`, High confidence)
+An embedded host's invalidation or wake can run application code that destroys the control ([controls and layout](https://github.com/RedSalamanders/DxUi/blob/main/Specs/UI/UI_ControlsAndLayout.md)), so these paths must survive it.
+
+- [ ] **High #9 — Re-entrancy out-of-bounds `_selectedIndex` via `PreparePageChange` in `TabControl::SetSelectedIndex` & `TabControl::SelectTab`** (`e19e8a4d9`, High confidence)
+  - **Location**: `src/Controls/DxUi.Controls.cpp:12047-12075`, `:12612-12676`
+  - **Root cause & impact**: Both validate `index < _tabs.size() && _tabs[index].visible` *before* `PreparePageChange(index)` (which invokes application `leaving->Paint`/`PaintOverlay`), then assign `_selectedIndex = index` afterward without re-validating (`SelectTab` writes `_selectedIndex = index` and calls `MoveSelectionPosition(from)` before `FindTabIndex`). The stale index then reaches an unchecked read: a later tab removal evaluates `_tabs[_selectedIndex.value()].visible` (`:11851`) after lowering an index past the end by only one.
+  - **Fix**: Capture target page identity + lifetime token before `PreparePageChange`, and immediately after `PreparePageChange` re-resolve via `FindTabIndex` and verify visibility before assigning `_selectedIndex` or calling `MoveSelectionPosition`/`FinishPageChange`.
+
+- [ ] **High #10 — Re-entrancy use-after-free in `Expander::OnMouseUp` and two places in `Expander::Tick`** (`e19e8a4d9`, High confidence)
+  - **Location**: `src/Controls/DxUi.Expander.cpp:712-714`, `:722-737`, `:797-807`
+  - **Fix**: In `OnMouseUp`, take `GetLifetimeToken()` at entry and verify `!lifetime.expired() && GetHost() == &host` after `ReleaseMouseCapture()` and after `InvalidateHeader(host, false)`. In `Tick`'s `repaint` lambda, capture `&lifetime` and check `if (lifetime.expired()) return;` between `AssignAccess::InvalidateFrame(*this)` and `GetContent()`. Do the same in the landing block above it (`:712-714`, a collapse whose parent stopped gliding): its condition calls `GetContent()` before it tests `lifetime.expired()`.
+
+- [ ] **High #11 — Re-entrancy use-after-free & iterator invalidation in `Grid::AdvanceRowAvailability` and `Tree::AdvanceRowAvailability`** (`e19e8a4d9`, `c6314323d`, High confidence)
+  - **Locations**: `src/Controls/DxUi.Grid.cpp:7043-7068`, `src/Controls/DxUi.Tree.cpp:3017-3045`
+  - **Fix**: Guard with `GetLifetimeToken()`, checking `!lifetime.expired() && GetHost() == &host && _rowState` after `Invalidate(host)` / `RequestAt`, and iterate `placeholderRowRects` by index (or snapshot) checking liveness after each `InvalidateInk` call.
+
+- [ ] **High #12 — Re-entrancy use-after-free in `Grid::NotifyRowStatesChanged` and `Tree::NotifyRowStatesChanged` after tooltip calls** (`e19e8a4d9`, `c6314323d`, High confidence)
+  - **Locations**: `src/Controls/DxUi.Grid.cpp:2486-2508`, `src/Controls/DxUi.Tree.cpp:1375-1384`
+  - **Fix**: Capture `GetLifetimeToken()` before `host->BeginTooltipHideDelay()`, and return early if `lifetime.expired() || GetHost() != host` after `BeginTooltipHideDelay()` and `ClearTooltip()`.
+
+- [ ] **High #13 — Null-dereference & stale `Motion&` UAF across re-entrant wake/invalidation calls** (`e19e8a4d9`, `c6314323d`; High confidence on `TabControl::Tick`/`Grid::AdvanceLoop`/`Grid::Tick`, Medium-High on `MenuBar`/`Grid::SyncScrollbarAnimation`/`SyncMenuRowHighlight`)
+  - **Locations**: `src/Controls/DxUi.Controls.cpp:11536-11542` (`TabControl::Tick`), `:10232-10275` (`MenuBar::SyncHighlightMotion`); `src/Controls/DxUi.Grid.cpp:7172-7179`, `:7246-7259`, `:7496-7502`; `src/Controls/DxUi.Menu.cpp:1828-1865`
+  - **Fix**: Guard `TabControl::Tick` with `if (_motion && ...)`; check `guard.IsCurrent()` / `!lifetime.expired() && GetHost() == &host && _motion` after `RequestAt` in `Grid::Tick`/`Grid::AdvanceLoop`; avoid holding `Motion&` across `MoveAnimated`/`MoveScrollbarHot` in `MenuBar::SyncHighlightMotion`, `Grid::SyncScrollbarAnimation`, and `SyncMenuRowHighlight`.
+
+#### Priority 2 — Host Destroyed in Its Own Callback (Medium)
+
+The [input specification](https://github.com/RedSalamanders/DxUi/blob/main/Specs/UI/UI_InputAndAccessibility.md) requires the application to keep a host alive until its dispatch has returned. High #6 and #7 therefore need an application that breaks the contract. They are hardening, consistent with the `NativeHostCall` guards other host entry points already have, and they follow Priority 1.
+
+- [ ] **Medium (tracked as High #6) — Use-after-free of `ControlHost` in `ControlHost::RenderInitialFrameForShow()`** (`e19e8a4d9`, High confidence)
   - **Location**: `src/Controls/DxUi.WindowHost.cpp:2756-2789`
   - **Root cause & impact**: No `NativeHostCall` guard protects `FlushPendingPointerMove()` or `Render(nullptr, true)` (including W10.1's `EndFrameInFlight()` -> `LandUnseenPictures()` page detach/destructor callbacks). On destruction, `restoreMode` writes `_renderPresentMode` and lines 2780–2787 read/write `_nativeAttachmentRevision`, `_hiddenReleaseRequest = 0u`, and `_frameReadyForShow` on freed `this`.
   - **Fix**: Add `const NativeHostCall hostCall(*this);`, guard `restoreMode` with `if (hostCall.IsAlive())`, and return `false` immediately if `!hostCall.IsAlive()` after `FlushPendingPointerMove()` and after `Render(nullptr, true)`.
 
-- [ ] **High #7 — Use-after-free of `ControlHost` in `PaintExtentAccess::CaptureRemovedChild()` -> `RenderSnapshotBody()`** (`e19e8a4d9`, High confidence)
+- [ ] **Medium (tracked as High #7) — Use-after-free of `ControlHost` in `PaintExtentAccess::CaptureRemovedChild()` -> `RenderSnapshotBody()`** (`e19e8a4d9`, High confidence)
   - **Locations**: `src/Controls/DxUi.PanelLayoutGlide.cpp:258-315`, `src/Controls/DxUi.PageTransition.cpp:878-900`
   - **Root cause & impact**: `Panel::TakeChild()` runs outside a frame render (no `NativeHostCall`), opens `TextLayoutPaintScope(*host, true)`, and executes arbitrary application code in `child.Paint(host)`. If `child.Paint(host)` destroys `host`, three consecutive UAFs execute: `swapBack` (`SwapHostPaintContext`), `PaintTreeAccess::IsCurrent(host)`, and `~TextLayoutPaintScope()` (`TextLayoutCacheAccess::EndPaint`).
   - **Fix**: Guard `CaptureRemovedChild` and `RenderSnapshotBody` with `NativeHostCall` (or a host lifetime token) so unwind and post-paint code never touch a destroyed `host`.
 
-- [ ] **High #8 — `TakeChildrenOffHost` / `ReleaseHostChanges` / `TakeStraysOffTheirHosts` can leave descendants with dangling `_host` pointers** (`e19e8a4d9`, High confidence)
+- [ ] **Medium (tracked as High #8) — `TakeChildrenOffHost` / `ReleaseHostChanges` / `TakeStraysOffTheirHosts` can leave descendants with dangling `_host` pointers** (`e19e8a4d9`, High confidence)
   - **Location**: `src/Controls/DxUi.cpp:5021-5139`
   - **Root cause & impact**: (1) `TakeChildrenOffHost` (L5032) and `ReleaseHostChanges` `walk->held` (L5116) check `if (AssignAccess::Host(*child))` instead of `== &host`, skipping recursion under children already moved to another host (same gap for `t_runningAttach`/`g_hostMoves`/`g_pagesInHand`). (2) Forward index loops (L5027, L5072) invoke virtual `PropagateHost(nullptr)` directly, skipping shifted siblings if a callback compacts or removes an earlier sibling.
   - **Fix**: Compare `AssignAccess::Host(*child) == &host` (recursing into `TakeChildrenOffHost` otherwise), and snapshot children + `std::weak_ptr<int>` lifetime tokens before iterating (matching `ForEachPanelChildCallback`).
+  - **Related**: [`F2` and `F20`](https://github.com/RedSalamanders/DxUi/blob/main/Specs/Plans/WIP/OlderFaultsFollowUp_2026-12-23.md) (host changes; an override that keeps a detach). It needs a host destroyed while a move is running, plus a `PropagateHost` override that keeps the call or a callback that moves a sibling.
 
-- [ ] **High #9 — Re-entrancy out-of-bounds `_selectedIndex` via `PreparePageChange` in `TabControl::SetSelectedIndex` & `TabControl::SelectTab`** (`e19e8a4d9`, High confidence)
-  - **Location**: `src/Controls/DxUi.Controls.cpp:12047-12075`, `:12612-12676`
-  - **Root cause & impact**: Both validate `index < _tabs.size() && _tabs[index].visible` *before* `PreparePageChange(index)` (which invokes application `leaving->Paint`/`PaintOverlay`), then assign `_selectedIndex = index` afterward without re-validating (`SelectTab` writes `_selectedIndex = index` and calls `MoveSelectionPosition(from)` before `FindTabIndex`).
-  - **Fix**: Capture target page identity + lifetime token before `PreparePageChange`, and immediately after `PreparePageChange` re-resolve via `FindTabIndex` and verify visibility before assigning `_selectedIndex` or calling `MoveSelectionPosition`/`FinishPageChange`.
-
-- [ ] **High #10 — Re-entrancy use-after-free in `Expander::OnMouseUp` and `Expander::Tick`** (`e19e8a4d9`, High confidence)
-  - **Location**: `src/Controls/DxUi.Expander.cpp:722-737`, `:797-807`
-  - **Fix**: In `OnMouseUp`, take `GetLifetimeToken()` at entry and verify `!lifetime.expired() && GetHost() == &host` after `ReleaseMouseCapture()` and after `InvalidateHeader(host, false)`. In `Tick`'s `repaint` lambda, capture `&lifetime` and check `if (lifetime.expired()) return;` between `AssignAccess::InvalidateFrame(*this)` and `GetContent()`.
-
-- [ ] **High #11 — Re-entrancy use-after-free & iterator invalidation in `Grid::AdvanceRowAvailability` and `Tree::AdvanceRowAvailability`** (`e19e8a4d9`, `c6314323d`, High confidence)
-  - **Locations**: `src/Controls/DxUi.Grid.cpp:6942-6962`, `src/Controls/DxUi.Tree.cpp:2935-2963`
-  - **Fix**: Guard with `GetLifetimeToken()`, checking `!lifetime.expired() && GetHost() == &host && _rowState` after `Invalidate(host)` / `RequestAt`, and iterate `placeholderRowRects` by index (or snapshot) checking liveness after each `InvalidateInk` call.
-
-- [ ] **High #12 — Re-entrancy use-after-free in `Grid::NotifyRowStatesChanged` and `Tree::NotifyRowStatesChanged` after tooltip calls** (`e19e8a4d9`, `c6314323d`, High confidence)
-  - **Locations**: `src/Controls/DxUi.Grid.cpp:2400-2420`, `src/Controls/DxUi.Tree.cpp:1300-1325`
-  - **Fix**: Capture `GetLifetimeToken()` before `host->BeginTooltipHideDelay()`, and return early if `lifetime.expired() || GetHost() != host` after `BeginTooltipHideDelay()` and `ClearTooltip()`.
-
-- [ ] **High #13 — Null-dereference & stale `Motion&` UAF across re-entrant wake/invalidation calls** (`e19e8a4d9`, `c6314323d`; High confidence on `TabControl::Tick`/`Grid::AdvanceLoop`/`Grid::Tick`, Medium-High on `MenuBar`/`Grid::SyncScrollbarAnimation`/`SyncMenuRowHighlight`)
-  - **Locations**: `src/Controls/DxUi.Controls.cpp:11536-11542` (`TabControl::Tick`), `:10232-10275` (`MenuBar::SyncHighlightMotion`); `src/Controls/DxUi.Grid.cpp:7066-7073`, `:7140-7151`, `:7393-7398`; `src/Controls/DxUi.Menu.cpp:1828-1865`
-  - **Fix**: Guard `TabControl::Tick` with `if (_motion && ...)`; check `guard.IsCurrent()` / `!lifetime.expired() && GetHost() == &host && _motion` after `RequestAt` in `Grid::Tick`/`Grid::AdvanceLoop`; avoid holding `Motion&` across `MoveAnimated`/`MoveScrollbarHot` in `MenuBar::SyncHighlightMotion`, `Grid::SyncScrollbarAnimation`, and `SyncMenuRowHighlight`.
-
-#### Priority 2 — Medium & Low Severity Hardening
+#### Priority 3 — Other Medium & Low Severity Hardening
 
 - [ ] **Medium DX-M1 — Inverted/truncated YAML block sequence `source` ranges (`first > last`) on same-line comments/trailing whitespace** (`e19e8a4d9`)
   - **Location**: `src/Controls/DxUi.YamlMetadata.cpp:175-186`, `:318-324`
   - **Fix**: Only rewind `end.last` to its line start when `lineStart >= cursor.scanned && lineStart >= (*ranges)[seq].first`, and clamp `(*ranges)[node].last = (std::max)((*ranges)[node].first, cursor.last)`.
-- [ ] **Medium DX-M2 — GPU bitmap (up to 16 MiB) + `ID2D1DeviceContext` leak when `Panel::TakeChild()` refuses removal after `CaptureRemovedChild()`** (`e19e8a4d9`)
+- [ ] **Low (tracked as DX-M2) — GPU bitmap (up to 16 MiB) + `ID2D1DeviceContext` kept until the next layout pass when `Panel::TakeChild()` refuses removal after `CaptureRemovedChild()`** (`e19e8a4d9`)
   - **Locations**: `src/Controls/DxUi.Controls.cpp:1774-1788`, `src/Controls/DxUi.PanelLayoutGlide.cpp:258-333`
+  - **Severity**: Low, not a leak. The panel's next layout pass drops the picture of a child it still shows (`DxUi.PanelLayoutGlide.cpp:444-463`). Only an idle panel with no later pass keeps the memory.
   - **Fix**: Drop the newly captured pending `Picture` (and release `pictureContext` if `pictures.empty()`) whenever `TakeChild` refuses removal or fails to find `requested` after `CaptureRemovedChild`.
 - [ ] **Medium DX-M3 — `EmbeddedHost::Prepare()` omits `_host._tooltipLayer.OnHostDpiChanged(_host)` on DPI change** (`e19e8a4d9`)
   - **Location**: `src/Rendering/Embedded.cpp:1147-1168`
@@ -203,6 +227,7 @@ Consumer repositories pin `DxUi` via `DxUi.lock.json`, so Wave 1 lands on `DxUi`
 - [ ] **Medium DX-M4 — High-Contrast color mixing leaks in `ResolveComboBoxVisualStyle()` when `theme.highContrast && !hovered`** (`e19e8a4d9`, `c6314323d`)
   - **Location**: `src/Controls/DxUi.Theme.cpp:1053-1124`
   - **Fix**: Gate `buttonPressedFill`/`buttonHotFill`/`BlendColor` on `!theme.highContrast` instead of `!highContrastHover`, and use `focused ? theme.focusStroke : theme.inputBorder` unconditionally in High Contrast `ComboBoxVariant::Modern`.
+  - **Related**: [`F8`](https://github.com/RedSalamanders/DxUi/blob/main/Specs/Plans/WIP/OlderFaultsFollowUp_2026-12-23.md) (a disabled box takes the hot fill, in the same function). The existing test `TestHighContrastHoveredFieldAgainstFocusedOne` records the disabled look.
 - [ ] **Medium DX-M5 — `Expander::OnMouseDown` captures & sticks `_pressed = true` if focus callback disables/hides/detaches it** (`e19e8a4d9`)
   - **Location**: `src/Controls/DxUi.Expander.cpp:785-795`
   - **Fix**: Check `if (GetHost() != &host || !IsControlEffectivelyInteractive(host.GetRoot(), this)) return true;` immediately after `FocusControlAndSurvive`.
@@ -210,8 +235,9 @@ Consumer repositories pin `DxUi` via `DxUi.lock.json`, so Wave 1 lands on `DxUi`
   - **Location**: `src/Controls/DxUi.Menu.cpp:355-412`
   - **Fix**: Catch `std::bad_alloc` and route to `Failure::FailAllocation()`, or remove `noexcept` where callers already handle `std::bad_alloc`.
 - [ ] **Medium DX-M7 — `Tree` drag/capture state machine still aborts left-drag on right-button release and sticks on externally lost capture** (`e19e8a4d9`, `c6314323d`)
-  - **Location**: `src/Controls/DxUi.Tree.cpp:3134-3142`, `:3686-3690`
+  - **Location**: `src/Controls/DxUi.Tree.cpp:3217-3224`, `:3767-3772`
   - **Fix**: Port `Grid`/`TabControl`'s `MK_LBUTTON` + `CaptureCarriesGestureOf` guards into `Tree::OnMouseMove` and `Tree::OnMouseUp`.
+  - **Related**: [`F21`](https://github.com/RedSalamanders/DxUi/blob/main/Specs/Plans/WIP/OlderFaultsFollowUp_2026-12-23.md) logs the lost-capture half for the `Tree` and five other controls. The right-button half is new here: the input specification says a second button's release does not end the drag.
 - [ ] **Medium DX-M8 — Non-ASCII `wchar_t` narrowing truncation in `SvgLength` & `SvgViewBoxSize`** (`e19e8a4d9`)
   - **Location**: `src/Controls/DxUi.RichImage.cpp:390-435`
   - **Fix**: Reject any `wchar_t unit > 0x7Fu` before casting to `char`.
@@ -238,9 +264,10 @@ Consumer repositories pin `DxUi` via `DxUi.lock.json`, so Wave 1 lands on `DxUi`
 - **Base ref**: `origin/main` `cb189cb`
 - **Suggested branch**: `ej/enable-tests-odr-and-packaging-20261226`
 
-- [ ] **High #4 — C++ ODR UB & broken `SettingsStore` test sandbox in all 4 console test binaries under default Release builds** (`cb189cb`, `#210`, High confidence)
+- [ ] **Medium (tracked as High #4) — C++ ODR UB & broken `SettingsStore` test sandbox in all 4 console test binaries under default Release builds** (`cb189cb`, `#210`, High confidence)
   - **Locations**: `support/RedMonitorSupport.vcxproj:14`, `Tests/*/*.vcxproj`, `support/Helpers.h:1779-1890`, `support/LocalFileTransaction.h:266-355`, `support/SettingsStore.cpp:5622-5639`, `build.ps1:104-116`
   - **Root cause & impact**: `./build.ps1 -Platform x64|ARM64 -Configuration Release` builds `RedMonitorSupport.lib` without `ENABLE_TESTS`, then links all 4 console test `.vcxproj`s (which unconditionally define `ENABLE_TESTS`) against it. Inline functions in `Helpers.h` and `LocalFileTransaction.h` diverge across TUs (ODR UB), and `SettingsStore.cpp` omits `REDMONITOR_TEST_ROOT` redirection and test hooks.
+  - **Severity**: Medium, not High. Only the console test programs are affected, not the shipped application. `test.ps1` builds Release with `-ViewerTests true`, which defines `ENABLE_TESTS` consistently. The risk is a person or script running the test programs of a default Release build, which can then touch the real user settings.
   - **Fix**: Add a dedicated `RedMonitorSupportTests.vcxproj` (own `IntDir`/`TargetName`, `ENABLE_TESTS` always defined) referenced by all 4 console test projects and remove the duplicate `PerfJsonl.cpp` compile hack — OR force Release without `-ViewerTests true` to imply `-ProductionOnly` and skip console test binaries.
   - **Verify**: Run `./build.ps1 -Platform x64 -Configuration Release` and execute `SettingsContractTests.exe --settings-cold-recovery-self-test` verifying `REDMONITOR_TEST_ROOT` isolation and zero touches to real `%LOCALAPPDATA%\RedMonitor`.
 
@@ -290,14 +317,14 @@ Consumer repositories pin `DxUi` via `DxUi.lock.json`, so Wave 1 lands on `DxUi`
 
 ### Wave 2C — `RedXe`
 
-- **Base ref**: `origin/main` `91573b2` (plus slice-4 update on `ej/redxe-slice-4-20261226` `3d80db4`)
+- **Base ref**: `origin/main` `475907e` (slice 4 merged by PR #245)
 - **Suggested branch**: `ej/enable-tests-and-gpu-hardening-20261226`
 
 - [ ] **Medium RX-M1 — Shipped `Plugins/WeatherLocation.exe` leaks all 6 `--test-*` switches and synthetic coordinates into Production Release** (`a37414a`, `91573b2`)
   - **Location**: `Plugins/WeatherLocation/Main.cpp:95-156`, `Build/Package.psm1:20`, `:147`
   - **Fix**: Wrap `TestProvider`, `ReadTestPosition`, `--test-wait`, and `--test-*` dispatch in `#if defined(ENABLE_TESTS)`; reject any `argc != 1` in Production Release with non-zero exit code. Add Production Release refusal checks in `Build/Package.psm1` for `--test-result` and `--test-wait`.
 
-- [ ] **Medium RX-M2 — Shipped `Plugins/AVControlBroker.exe` compiles and honors the full synthetic test fixture in Production Release** (`a37414a`, `3d80db4`)
+- [ ] **Medium RX-M2 — Shipped `Plugins/AVControlBroker.exe` compiles and honors the full synthetic test fixture in Production Release** (`a37414a`, `475907e`)
   - **Location**: `Plugins/AVControl/BrokerMain.cpp:33-232`, `:290-294`
   - **Fix**: Wrap `InitializeFixture`, `FixtureCommand`, and `synthetic` handling in `#if defined(ENABLE_TESTS)`; reject `shared->synthetic != 0` with exit code `6` in Production Release.
 
@@ -305,7 +332,7 @@ Consumer repositories pin `DxUi` via `DxUi.lock.json`, so Wave 1 lands on `DxUi`
   - **Location**: `Plugins/SystemData/GpuQuery.cpp:917-925`
   - **Fix**: Track a bounded array (`std::array<uint64_t, 32>`) of LUIDs already checked by a refresh (cleared on explicit `gpu.adapter` samples or a 30–60 s cooldown). Add a regression test in `Tests/SystemDataTests/SystemData.Tests.ProcessQuery.cpp`.
 
-- [ ] **Medium RX-M4 — `CameraMediaSource::Source::Start()` rollback leaves orphaned `MEStreamStarted`/`MENewStream` events queued on failure** (`3d80db4`, on `ej/redxe-slice-4-20261226`)
+- [ ] **Medium RX-M4 — `CameraMediaSource::Source::Start()` rollback leaves orphaned `MEStreamStarted`/`MENewStream` events queued on failure** (`475907e`, PR #245)
   - **Location**: `Plugins/AVControl/Camera/CameraMediaSource.cpp:207-247`, `:488-504`
   - **Fix**: Split `Stream::StartResources(type)` (allocator + `_provider->Start()` + `_state = RUNNING`) from `Stream::PublishStarted(time)` so `MEStreamStarted` is not queued before `MENewStream`/`MESourceStarted` succeed (and keep `_everStarted` consistent if `MENewStream` already queued). Add fault-injection coverage in `Tests/AVControlTests/AVControl.Tests.CameraMedia.cpp`.
 
